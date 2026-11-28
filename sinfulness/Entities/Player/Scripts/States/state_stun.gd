@@ -57,6 +57,8 @@ func process(_delta: float) -> State:
 	return null
 
 func _on_player_damaged(_hit: HitData) -> void:
+	if player.stats.is_dead():
+		return
 	damage_suffered = _hit.amount
 	state_machine.change_state(self)
 	pass

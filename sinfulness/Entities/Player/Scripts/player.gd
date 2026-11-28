@@ -10,6 +10,7 @@ var stats: PlayerStats:
 		return GlobalPlayerManager.player_stats
 
 @onready var state_machine: PlayerStateMachine = $StateMachine
+@onready var destroy: StateDestroy = $"StateMachine/Destroy"
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var hit_box: HitBox = $Interactions/HitBox
@@ -28,7 +29,8 @@ func _ready() -> void:
 	hurt_box.source_stats = stats
 	hit_box.Damaged.connect(take_damage)
 	hurt_box.hit_landed.connect(_on_hit_landed)
-	stats.health_depleted.connect(_on_health_depleted)
+
+	destroy.death_anim_finished.connect(_die)
 	pass
 
 func _process(_delta: float) -> void:
@@ -86,11 +88,6 @@ func _on_hit_landed(_target: HitBox, _hit: HitData) -> void:
 	stats.restore_mana(stats.mana_per_hit)
 	pass
 
-func _on_health_depleted() -> void:
-	await get_tree().create_timer(0.6).timeout
-	_die.call_deferred()
-	pass
-
 ## Placeholder death until the death state exists: reload the floor at the spawn with full
 ## health and mana. Orbs, points, corruption and potion buffs are kept.
 func _die() -> void:
@@ -98,6 +95,7 @@ func _die() -> void:
 	GlobalPlayerManager.reclaim_player()
 	stats.restore_all()
 	GlobalPlayerManager.player_spawned = false
+	state_machine.change_state(state_machine.states[0])
 	get_tree().reload_current_scene()
 	pass
 

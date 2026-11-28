@@ -10,7 +10,7 @@ class_name EnemyStateAttack extends EnemyState
 
 @export var attack_detect_area: Area2D
 @export var decelarate_speed: float = 10.0
-@export var combo_multipliers: Array[float] = [1.1, 1.15, 1.2]
+@export var combo_damage_multipliers: Array[float] = [1.1, 1.15, 1.2]
 var attack_combo: int:
 	set(value):
 		attack_combo = clampi(value, 1, 3)
@@ -47,7 +47,8 @@ func enter() -> void:
 	attack_combo_timer.start()
 
 	enemy.velocity = Vector2.ZERO
-
+	if attack_combo <= combo_damage_multipliers.size():
+		hurt_box.damage_multiplier = combo_damage_multipliers[attack_combo - 1]
 	attacking = true
 
 	if animation_player.has_animation("attack_" + str(attack_combo)):
