@@ -15,6 +15,10 @@ var _direction: Vector2
 var animation_finished: bool = false
 var global_player_camera_shake: float
 
+var damage_suffered: float = 0.0
+var above_enemy: Vector2 = Vector2(0, -36)
+var crit: bool = false
+
 @onready var audio_player: AudioStreamPlayer2D = $"../../AudioStreamPlayer2D"
 
 func _ready() -> void:
@@ -22,6 +26,8 @@ func _ready() -> void:
 	pass 
 
 func enter() -> void:
+	GlobalEffectsManager.damage_text(damage_suffered, enemy.global_position + above_enemy, crit)
+
 	audio_player.pitch_scale = randf_range(0.9, 1.1)
 	audio_player.stream = hit_sfx
 	audio_player.play()
@@ -58,7 +64,9 @@ func process(_delta: float) -> EnemyState:
 func physics_process(_delta: float) -> EnemyState:
 	return null
 
-func _on_enemy_damaged() -> void:
+func _on_enemy_damaged(_hit: HitData) -> void:
+	damage_suffered = _hit.amount
+	crit = _hit.is_crit
 	state_machine.change_state(self)
 	pass
 

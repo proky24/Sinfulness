@@ -9,6 +9,10 @@ class_name EnemyStateDestroy extends EnemyState
 var animation_finished: bool = true
 var _direction: Vector2
 
+var damage_suffered: float = 0.0
+var above_enemy: Vector2 = Vector2(0, -36)
+var crit: bool = false
+
 @export_category("SFX")
 @export var hit_sfx: AudioStream
 
@@ -18,6 +22,8 @@ func _ready() -> void:
 	pass
 
 func enter() -> void:
+	GlobalEffectsManager.damage_text(damage_suffered, enemy.global_position + above_enemy, crit)
+
 	HitStopManager.stop_time(stop_time_duration)
 	GlobalPlayerManager.player.camera.trigger_shake(player_camera_shake)
 
@@ -48,7 +54,9 @@ func process(_delta: float) -> EnemyState:
 func physics_process(_delta: float) -> EnemyState:
 	return null
 
-func _on_enemy_destroyed() -> void:
+func _on_enemy_destroyed(hit: HitData) -> void:
+	damage_suffered = hit.amount
+	crit = hit.is_crit
 	state_machine.change_state(self)
 	pass
 

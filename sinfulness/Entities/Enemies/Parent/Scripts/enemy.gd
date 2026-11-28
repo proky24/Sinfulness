@@ -1,8 +1,8 @@
 class_name Enemy extends CharacterBody2D
 
 signal dir_changed(new_dir: Vector2)
-signal enemy_damaged()
-signal enemy_destroyed()
+signal enemy_damaged(hit: HitData)
+signal enemy_destroyed(hit: HitData)
 
 ## Template. Each enemy works on its own copy, so enemies sharing a .tres do not share health.
 @export var stats: EnemyStats
@@ -80,9 +80,9 @@ func _take_damage(hit: HitData) -> void:
 	stats.take_damage(hit)
 	if stats.is_dead():
 		GlobalPlayerManager.player_stats.add_orbs(stats.orb_reward)
-		enemy_destroyed.emit()
+		enemy_destroyed.emit(hit)
 	else:
-		enemy_damaged.emit()
+		enemy_damaged.emit(hit)
 	pass
 
 func execute() -> void:

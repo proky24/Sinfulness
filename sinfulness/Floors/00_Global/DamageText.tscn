@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cat1ph4l60ifg"]
+
+[ext_resource type="Script" uid="uid://wjk62bx231uc" path="res://Floors/00_Global/damage_text.gd" id="1_a3kwu"]
+[ext_resource type="Theme" uid="uid://bijs0xpj6f8rg" path="res://GUI/PauseMenu/Inventory/UI/inventory_theme.tres" id="1_atdpw"]
+
+[node name="DamageText" type="Node2D" unique_id=1990298]
+z_index = 1000
+script = ExtResource("1_a3kwu")
+
+[node name="Label" type="Label" parent="." unique_id=1429753399]
+offset_left = -18.0
+offset_top = -15.0
+offset_right = 22.0
+offset_bottom = 8.0
+theme = ExtResource("1_atdpw")
+theme_type_variation = &"HeaderLarge"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.49019608)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+text = "99"
+horizontal_alignment = 1
+vertical_alignment = 1

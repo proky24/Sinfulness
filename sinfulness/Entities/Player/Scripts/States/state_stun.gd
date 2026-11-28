@@ -15,6 +15,9 @@ var animation_finished: bool = false
 var stun_duration: float = 0.3
 var player_camera_shake: float = 0.0
 
+var damage_suffered: float = 0.0
+var above_player: Vector2 = Vector2(0, -36)
+
 var attacker: Enemy
 
 func init() -> void:
@@ -23,6 +26,8 @@ func init() -> void:
 	pass
 
 func enter() -> void:
+	GlobalEffectsManager.damage_text(damage_suffered, player.global_position + above_player)
+
 	player_camera_shake = attacker.stun.global_player_camera_shake
 
 	animation_finished = false
@@ -52,5 +57,6 @@ func process(_delta: float) -> State:
 	return null
 
 func _on_player_damaged(_hit: HitData) -> void:
+	damage_suffered = _hit.amount
 	state_machine.change_state(self)
 	pass

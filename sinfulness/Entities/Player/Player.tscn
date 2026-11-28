@@ -969,8 +969,6 @@ one_shot = true
 
 [node name="Stun" type="Node" parent="StateMachine" unique_id=1698330943]
 script = ExtResource("16_c5u7s")
-knockback_speed = null
-decelerate_speed = null
 hit_sfx = ExtResource("17_kcvdc")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1413032252]
