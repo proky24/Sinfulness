@@ -3,8 +3,11 @@
 [ext_resource type="PackedScene" uid="uid://gp0k66mebgrm" path="res://Entities/Enemies/Parent/Enemy.tscn" id="1_parent"]
 [ext_resource type="Script" uid="uid://b1cy3xxe2mwic" path="res://Entities/StatSystem/Scripts/enemy_stats.gd" id="2_h5v0t"]
 [ext_resource type="Texture2D" uid="uid://bok6v2cj4p2fb" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Greatsword Skeleton/Greatsword Skeleton/Greatsword Skeleton.png" id="3_h5v0t"]
+[ext_resource type="AudioStream" uid="uid://b5oww8ujbxn3v" path="res://Assets/Weapon SFX Pack/WAV/Sword/Sword_Swing_Long_03.wav" id="3_hcmq5"]
+[ext_resource type="AudioStream" uid="uid://ccfil0tkq550u" path="res://Assets/Weapon SFX Pack/WAV/Anvil/Anvil_Strike_Heavy_01.wav" id="4_ewuta"]
+[ext_resource type="AudioStream" uid="uid://dckhruhfv0dxj" path="res://Assets/Weapon SFX Pack/WAV/Sword/Sword_Swing_Long_05.wav" id="5_agse2"]
 
-[sub_resource type="Resource" id="Resource_dg27i"]
+[sub_resource type="Resource" id="Resource_6p632"]
 resource_local_to_scene = true
 script = ExtResource("2_h5v0t")
 orb_reward = 100
@@ -77,6 +80,21 @@ tracks/1/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer2D")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("3_hcmq5")
+}],
+"times": PackedFloat32Array(0.23333333)
+}
+tracks/2/use_blend = true
 
 [sub_resource type="Animation" id="Animation_nxlde"]
 resource_name = "attack_2"
@@ -104,6 +122,25 @@ tracks/1/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer2D")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("3_hcmq5")
+}, {
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("4_ewuta")
+}],
+"times": PackedFloat32Array(0.06666667, 0.6333333)
+}
+tracks/2/use_blend = true
 
 [sub_resource type="Animation" id="Animation_ddve7"]
 resource_name = "attack_3"
@@ -132,6 +169,21 @@ tracks/1/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer2D")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("5_agse2")
+}],
+"times": PackedFloat32Array(0.33333334)
+}
+tracks/2/use_blend = true
 
 [sub_resource type="Animation" id="Animation_o6yvo"]
 resource_name = "block"
@@ -257,7 +309,7 @@ _data = {
 }
 
 [node name="Enemy" unique_id=1279872010 instance=ExtResource("1_parent")]
-stats = SubResource("Resource_dg27i")
+stats = SubResource("Resource_6p632")
 
 [node name="AnimationPlayer" parent="." index="0" unique_id=1952738428]
 libraries/ = SubResource("AnimationLibrary_ruuuf")

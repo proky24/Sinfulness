@@ -2,9 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://gp0k66mebgrm" path="res://Entities/Enemies/Parent/Enemy.tscn" id="1_parent"]
 [ext_resource type="Script" uid="uid://b1cy3xxe2mwic" path="res://Entities/StatSystem/Scripts/enemy_stats.gd" id="2_n2bx7"]
+[ext_resource type="AudioStream" uid="uid://dnvw4prkynb4q" path="res://Assets/Weapon SFX Pack/WAV/Sword/Sword_Swing_Short_05.wav" id="3_0330n"]
 [ext_resource type="Texture2D" uid="uid://bs8k2c16dcd2e" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Bat/Bat/Bat.png" id="3_n2bx7"]
+[ext_resource type="AudioStream" uid="uid://ivhdsq53fixv" path="res://Assets/Weapon SFX Pack/WAV/Katana/Katana_Swing_04.wav" id="4_08x7j"]
 
-[sub_resource type="Resource" id="Resource_gbeos"]
+[sub_resource type="Resource" id="Resource_0rp1q"]
 resource_local_to_scene = true
 script = ExtResource("2_n2bx7")
 orb_reward = 12
@@ -78,6 +80,21 @@ tracks/1/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer2D")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("3_0330n")
+}],
+"times": PackedFloat32Array(0.16666667)
+}
+tracks/2/use_blend = true
 
 [sub_resource type="Animation" id="Animation_nxlde"]
 resource_name = "attack_2"
@@ -106,6 +123,21 @@ tracks/1/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/2/type = "audio"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AudioStreamPlayer2D")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("4_08x7j")
+}],
+"times": PackedFloat32Array(0.23333333)
+}
+tracks/2/use_blend = true
 
 [sub_resource type="Animation" id="Animation_0eiph"]
 resource_name = "destroy"
@@ -196,7 +228,7 @@ _data = {
 }
 
 [node name="Enemy" unique_id=1279872010 instance=ExtResource("1_parent")]
-stats = SubResource("Resource_gbeos")
+stats = SubResource("Resource_0rp1q")
 
 [node name="AnimationPlayer" parent="." index="0" unique_id=1952738428]
 libraries/ = SubResource("AnimationLibrary_ruuuf")

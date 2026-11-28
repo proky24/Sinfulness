@@ -44,6 +44,8 @@
 [ext_resource type="Script" uid="uid://b1cy3xxe2mwic" path="res://Entities/StatSystem/Scripts/enemy_stats.gd" id="42_7imuu"]
 [ext_resource type="PackedScene" uid="uid://b5nolq06816qc" path="res://Entities/Enemies/GreatswordSkeleton/GreatSwordSkeleton.tscn" id="42_jjekv"]
 [ext_resource type="PackedScene" uid="uid://bqla40c8en75b" path="res://Entities/Enemies/Bat/Bat.tscn" id="42_kbphs"]
+[ext_resource type="PackedScene" uid="uid://gp0k66mebgrm" path="res://Entities/Enemies/Parent/Enemy.tscn" id="45_nx6x2"]
+[ext_resource type="PackedScene" uid="uid://blw35pbivooqq" path="res://Entities/Enemies/ArmoredSkeleton/ArmoredSkeleton.tscn" id="46_8cxbs"]
 
 [sub_resource type="Environment" id="Environment_3gqd7"]
 background_mode = 3
@@ -64,20 +66,35 @@ spread = 80.0
 gravity = Vector3(0, 35, 0)
 color = Color(0.20871013, 0.20871016, 0.20871013, 1)
 
-[sub_resource type="Resource" id="Resource_bf3wx"]
+[sub_resource type="Resource" id="Resource_tfmec"]
 resource_local_to_scene = true
 script = ExtResource("42_7imuu")
 orb_reward = 100
 base_max_health = 120.0
 base_damage = 25.0
 
-[sub_resource type="Resource" id="Resource_7imuu"]
+[sub_resource type="Resource" id="Resource_o8dmx"]
 resource_local_to_scene = true
 script = ExtResource("42_7imuu")
 orb_reward = 12
 base_max_health = 10.0
 base_damage = 5.0
 base_durability = 0.0
+
+[sub_resource type="Resource" id="Resource_26h4k"]
+resource_local_to_scene = true
+script = ExtResource("42_7imuu")
+orb_reward = 2000
+base_max_health = 30.0
+base_damage = 8.0
+base_durability = 0.0
+
+[sub_resource type="Resource" id="Resource_yfacj"]
+resource_local_to_scene = true
+script = ExtResource("42_7imuu")
+orb_reward = 50
+base_max_health = 60.0
+base_damage = 16.0
 
 [node name="NewFloor1" type="Node2D" unique_id=1098254011 node_paths=PackedStringArray("bounds_layer")]
 y_sort_enabled = true
@@ -728,8 +745,16 @@ position = Vector2(566, 334)
 
 [node name="Enemy2" parent="." unique_id=1279872010 instance=ExtResource("42_jjekv")]
 position = Vector2(558, 403)
-stats = SubResource("Resource_bf3wx")
+stats = SubResource("Resource_tfmec")
 
 [node name="Enemy" parent="." unique_id=302399371 instance=ExtResource("42_kbphs")]
 position = Vector2(447, 327)
-stats = SubResource("Resource_7imuu")
+stats = SubResource("Resource_o8dmx")
+
+[node name="Enemy3" parent="." unique_id=543959193 instance=ExtResource("45_nx6x2")]
+position = Vector2(502, 302)
+stats = SubResource("Resource_26h4k")
+
+[node name="Enemy4" parent="." unique_id=1216792454 instance=ExtResource("46_8cxbs")]
+position = Vector2(410, 416)
+stats = SubResource("Resource_yfacj")
