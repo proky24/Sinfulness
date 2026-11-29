@@ -2,7 +2,6 @@ class_name ItemsPage extends BookPage
 ## A page made of ItemGrids and one description panel (Inventory and Potions tabs).
 ## The focused slot updates the description panel. Confirming a potion drinks it.
 
-
 func build() -> void:
 	for grid: ItemGrid in _get_grids():
 		if not grid.slot_focused.is_connected(_on_slot_focused):
