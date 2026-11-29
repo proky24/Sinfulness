@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://cudyaw8qj71d0" path="res://Entities/StatSystem/Scripts/stat_buff.gd" id="1_x3v6g"]
 [ext_resource type="Script" uid="uid://beeq62mgvcfmg" path="res://GUI/PauseMenu/Inventory/Scripts/item_data.gd" id="2_nbe7w"]
 [ext_resource type="Resource" uid="uid://ik3g2h8v0jyh" path="res://GUI/PauseMenu/Inventory/Items/Materials/shimeji_mushroom.tres" id="3_cuxeh"]
-[ext_resource type="Resource" uid="uid://bevpdbmn71hy4" path="res://GUI/PauseMenu/Inventory/Items/Materials/honey_mushroom.tres" id="4_7vy5l"]
+[ext_resource type="Resource" uid="uid://c37okkdhu0nuv" path="res://GUI/PauseMenu/Inventory/Items/Materials/ceasars_mushroom.tres" id="4_x3v6g"]
 [ext_resource type="Script" uid="uid://f4eql5jyxugf" path="res://GUI/PauseMenu/Inventory/Scripts/potion_data.gd" id="5_iuo80"]
 [ext_resource type="Texture2D" uid="uid://bemt5vn7swrie" path="res://Assets/Potions/items/item_13.png" id="6_ho8e0"]
 
@@ -15,7 +15,7 @@ amount = 5.0
 [resource]
 script = ExtResource("5_iuo80")
 buffs = Array[ExtResource("1_x3v6g")]([SubResource("Resource_wmll6")])
-recipe = Array[ExtResource("2_nbe7w")]([ExtResource("3_cuxeh"), ExtResource("4_7vy5l")])
+recipe = Array[ExtResource("2_nbe7w")]([ExtResource("3_cuxeh"), ExtResource("4_x3v6g")])
 id = &"saint_potion"
 name = "Saint Potion"
 description = "Raises faith for a while."

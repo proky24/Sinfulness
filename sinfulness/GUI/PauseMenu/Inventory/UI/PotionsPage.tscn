@@ -1,13 +1,23 @@
 [gd_scene format=3 uid="uid://d2a621b4ga5xj"]
 
-[ext_resource type="Script" uid="uid://c4okabqh2ru4j" path="res://GUI/PauseMenu/Inventory/UI/Scripts/items_page.gd" id="1_dbq1f"]
+[ext_resource type="Script" uid="uid://dmn254q2ufy6r" path="res://GUI/PauseMenu/Inventory/UI/Scripts/potions_page.gd" id="1_pmw3p"]
 [ext_resource type="PackedScene" uid="uid://s2uiwebr53j2" path="res://GUI/PauseMenu/Inventory/UI/ItemDescriptionPanel.tscn" id="2_0yart"]
+[ext_resource type="Script" uid="uid://f4eql5jyxugf" path="res://GUI/PauseMenu/Inventory/Scripts/potion_data.gd" id="2_hyo7b"]
 [ext_resource type="Script" uid="uid://ktc2d6djyxox" path="res://GUI/PauseMenu/Inventory/UI/Scripts/item_grid.gd" id="3_gvkuw"]
+[ext_resource type="Resource" uid="uid://e7oqxexga7sv" path="res://GUI/PauseMenu/Inventory/Items/Potions/mana_potion.tres" id="3_ieqx8"]
+[ext_resource type="Resource" uid="uid://di4lvmpq7wfq1" path="res://GUI/PauseMenu/Inventory/Items/Potions/saint_potion.tres" id="4_4he0p"]
 [ext_resource type="PackedScene" uid="uid://dbrv8ul7ri8w" path="res://GUI/PauseMenu/Inventory/UI/InventorySlotUI.tscn" id="4_lkrdg"]
 [ext_resource type="Texture2D" uid="uid://delo56vv4ilpf" path="res://Assets/UI pack/Individual files/1x/Item slots/Slot_01_Empty.png" id="5_0yart"]
+[ext_resource type="Script" uid="uid://df0dh57gcwnf0" path="res://GUI/PauseMenu/Inventory/UI/Scripts/brewing.gd" id="5_na20w"]
+[ext_resource type="Resource" uid="uid://bb8nl57rpbept" path="res://GUI/PauseMenu/Inventory/Items/Potions/vigor_potion.tres" id="5_ve31n"]
+[ext_resource type="Resource" uid="uid://r0webysp5tmw" path="res://GUI/PauseMenu/Inventory/Items/Potions/turtle_potion.tres" id="6_c7i78"]
 [ext_resource type="Texture2D" uid="uid://nmh0pyarqylx" path="res://Assets/UI pack/Individual files/1x/Mini icons/Icon_14_Outline.png" id="6_pmw3p"]
+[ext_resource type="Resource" uid="uid://bfw1ypwou6w2s" path="res://GUI/PauseMenu/Inventory/Items/Potions/berserk_potion.tres" id="7_jnbrx"]
 [ext_resource type="Texture2D" uid="uid://bjob4jny74gb1" path="res://Assets/UI pack/Individual files/1x/Sliders & Bars/Slider01_Box.png" id="8_44le6"]
+[ext_resource type="Resource" uid="uid://cqhsh6cyut7ho" path="res://GUI/PauseMenu/Inventory/Items/Potions/decayed_potion.tres" id="8_kyo8s"]
 [ext_resource type="Texture2D" uid="uid://cn1k8hptah5jn" path="res://Assets/UI pack/Individual files/1x/Sliders & Bars/Slider01_Bar01.png" id="9_aox51"]
+[ext_resource type="Resource" uid="uid://mi654wesy6e0" path="res://GUI/PauseMenu/Inventory/Items/Potions/maturation_potion.tres" id="9_wv0fw"]
+[ext_resource type="Resource" uid="uid://bqtifov34rhah" path="res://GUI/PauseMenu/Inventory/Items/Potions/fortune_teller_potion.tres" id="10_hw68x"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gvkuw"]
 texture = ExtResource("5_0yart")
@@ -29,7 +39,8 @@ anchors_preset = 0
 offset_right = 256.0
 offset_bottom = 240.0
 mouse_filter = 2
-script = ExtResource("1_dbq1f")
+script = ExtResource("1_pmw3p")
+craftable_potions = Array[ExtResource("2_hyo7b")]([ExtResource("3_ieqx8"), ExtResource("4_4he0p"), ExtResource("5_ve31n"), ExtResource("6_c7i78"), ExtResource("7_jnbrx"), ExtResource("8_kyo8s"), ExtResource("9_wv0fw"), ExtResource("10_hw68x")])
 description_scene = ExtResource("2_0yart")
 description_empty_text = "Choose a potion or material."
 
@@ -100,10 +111,12 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="AlchemyArea" type="Control" parent="RightPage/Column" unique_id=529731593]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 tooltip_text = "Reserved for the alchemy UI"
 mouse_filter = 2
+script = ExtResource("5_na20w")
 
 [node name="AlchemyColumn" type="VBoxContainer" parent="RightPage/Column/AlchemyArea" unique_id=2035610221]
 layout_mode = 0
@@ -173,3 +186,5 @@ stretch_margin_left = 5
 stretch_margin_right = 5
 texture_under = ExtResource("8_44le6")
 texture_progress = ExtResource("9_aox51")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="RightPage/Column/AlchemyArea" unique_id=24341158]

@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://cqhsh6cyut7ho" path="res://GUI/PauseMenu/Inventory/Items/Potions/decayed_potion.tres" id="4_ow7tv"]
 [ext_resource type="Resource" uid="uid://ceu3agdtvvgbw" path="res://GUI/PauseMenu/Inventory/Items/Materials/aspen_mushroom.tres" id="5_aspen"]
 [ext_resource type="Resource" uid="uid://bqtifov34rhah" path="res://GUI/PauseMenu/Inventory/Items/Potions/fortune_teller_potion.tres" id="5_ojfly"]
-[ext_resource type="Resource" path="res://GUI/PauseMenu/Inventory/Items/Materials/chanterelle_mushroom.tres" id="6_chanterelle"]
+[ext_resource type="Resource" uid="uid://s18uwmuc2nrl" path="res://GUI/PauseMenu/Inventory/Items/Materials/chanterelle_mushroom.tres" id="6_chanterelle"]
 [ext_resource type="Resource" uid="uid://r0webysp5tmw" path="res://GUI/PauseMenu/Inventory/Items/Potions/turtle_potion.tres" id="6_v23j5"]
 [ext_resource type="Resource" uid="uid://bb8nl57rpbept" path="res://GUI/PauseMenu/Inventory/Items/Potions/vigor_potion.tres" id="7_rheqi"]
 [ext_resource type="Resource" path="res://GUI/PauseMenu/Inventory/Items/Lore/torn_scroll.tres" id="7_scroll"]
@@ -17,6 +17,7 @@
 [ext_resource type="Resource" uid="uid://b0hbw6fhcv3oj" path="res://GUI/PauseMenu/Inventory/Items/Armor/decayed_chestplate.tres" id="10_chestplate"]
 [ext_resource type="Resource" uid="uid://h5f7aqk5f4h3" path="res://GUI/PauseMenu/Inventory/Items/Armor/sainted_gauntlets.tres" id="11_gauntlets"]
 [ext_resource type="Resource" uid="uid://cja2kb3vbgigy" path="res://GUI/PauseMenu/Inventory/Items/Armor/decayed_boots.tres" id="12_boots"]
+[ext_resource type="Resource" uid="uid://bh5aapfcoe52m" path="res://GUI/PauseMenu/Inventory/Items/Materials/bare_mushroom.tres" id="18_v23j5"]
 
 [sub_resource type="Resource" id="Resource_www52"]
 script = ExtResource("2_slot")
@@ -93,6 +94,12 @@ script = ExtResource("2_slot")
 item_data = ExtResource("12_boots")
 quantity = 1
 
+[sub_resource type="Resource" id="Resource_qv43t"]
+script = ExtResource("2_slot")
+item_data = ExtResource("18_v23j5")
+quantity = 1
+metadata/_custom_type_script = "uid://cxt74l36h260n"
+
 [resource]
 script = ExtResource("1_inventory")
-slots = Array[ExtResource("2_slot")]([SubResource("Resource_www52"), SubResource("Resource_kx4pq"), SubResource("Resource_5ceqc"), SubResource("Resource_2ri86"), SubResource("Resource_mqeu1"), SubResource("Resource_e1fxo"), SubResource("Resource_7f0dc"), SubResource("Resource_ow0mv"), SubResource("Resource_pfa8x"), SubResource("Resource_155ka"), SubResource("Resource_mip40"), SubResource("Resource_5dyfy"), SubResource("Resource_qdvtm"), SubResource("Resource_1i3di"), SubResource("Resource_7pmtq")])
+slots = Array[ExtResource("2_slot")]([SubResource("Resource_www52"), SubResource("Resource_kx4pq"), SubResource("Resource_5ceqc"), SubResource("Resource_2ri86"), SubResource("Resource_mqeu1"), SubResource("Resource_e1fxo"), SubResource("Resource_7f0dc"), SubResource("Resource_ow0mv"), SubResource("Resource_pfa8x"), SubResource("Resource_155ka"), SubResource("Resource_mip40"), SubResource("Resource_5dyfy"), SubResource("Resource_qdvtm"), SubResource("Resource_1i3di"), SubResource("Resource_7pmtq"), SubResource("Resource_qv43t")])
