@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PotionData" format=3 uid="uid://bb8nl57rpbept"]
+
+[ext_resource type="Script" uid="uid://cudyaw8qj71d0" path="res://Entities/StatSystem/Scripts/stat_buff.gd" id="1_g0yfp"]
+[ext_resource type="Script" uid="uid://beeq62mgvcfmg" path="res://GUI/PauseMenu/Inventory/Scripts/item_data.gd" id="2_qv43t"]
+[ext_resource type="Resource" uid="uid://s18uwmuc2nrl" path="res://GUI/PauseMenu/Inventory/Items/Materials/chanterelle_mushroom.tres" id="3_a11vq"]
+[ext_resource type="Resource" uid="uid://bevpdbmn71hy4" path="res://GUI/PauseMenu/Inventory/Items/Materials/honey_mushroom.tres" id="4_8e2rx"]
+[ext_resource type="Script" uid="uid://f4eql5jyxugf" path="res://GUI/PauseMenu/Inventory/Scripts/potion_data.gd" id="5_v5ee2"]
+[ext_resource type="Texture2D" uid="uid://c5isltibnmynh" path="res://Assets/Potions/items/item_26.png" id="6_b5at2"]
+
+[sub_resource type="Resource" id="Resource_yyo2g"]
+script = ExtResource("1_g0yfp")
+buff_type = 1
+amount = 1.25
+
+[resource]
+script = ExtResource("5_v5ee2")
+buffs = Array[ExtResource("1_g0yfp")]([SubResource("Resource_yyo2g")])
+recipe = Array[ExtResource("2_qv43t")]([ExtResource("3_a11vq"), ExtResource("4_8e2rx")])
+id = &"vigor_potion"
+name = "Vigor Potion"
+description = "Raises max health for a while."
+texture = ExtResource("6_b5at2")
+max_stack = 5

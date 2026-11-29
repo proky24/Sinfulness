@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3 uid="uid://c37okkdhu0nuv"]
+
+[ext_resource type="Script" uid="uid://decqemx2tbrwl" path="res://GUI/PauseMenu/Inventory/Scripts/material_data.gd" id="1_eocm5"]
+[ext_resource type="Texture2D" uid="uid://bjbb88a8v8ueh" path="res://Assets/Edible_Mushrooms/items/Ceasar's_Mushroom.png" id="2_eocm5"]
+
+[resource]
+script = ExtResource("1_eocm5")
+id = &"ceasar_mushroom"
+name = "Ceasar's"
+description = "An emperors mushroom used in potions."
+texture = ExtResource("2_eocm5")
+max_stack = 99

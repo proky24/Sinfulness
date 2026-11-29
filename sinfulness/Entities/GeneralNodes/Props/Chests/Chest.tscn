@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cm5v7vvnvomdd" path="res://Entities/GeneralNodes/Props/Prop.tscn" id="1_x7ijx"]
 [ext_resource type="Script" uid="uid://du4stbl4eteb3" path="res://Entities/GeneralNodes/Props/Chests/chest.gd" id="2_46pdf"]
-[ext_resource type="Resource" uid="uid://ceu3agdtvvgbw" path="res://GUI/PauseMenu/Inventory/Items/mushroom.tres" id="3_14iev"]
+[ext_resource type="Resource" uid="uid://ceu3agdtvvgbw" path="res://GUI/PauseMenu/Inventory/Items/Materials/aspen_mushroom.tres" id="3_14iev"]
 [ext_resource type="Texture2D" uid="uid://djgibfmo00by" path="res://Assets/Dungeon TileSet/chest_sheet.png" id="3_v1bc7"]
 [ext_resource type="AudioStream" uid="uid://bg3wuo6mcd22v" path="res://Assets/Other SFX/Doors Gates and Chests/Chest Close 2.wav" id="5_hpchl"]
 [ext_resource type="AudioStream" uid="uid://bi3xidjnkqyw2" path="res://Assets/UI SFX/Mono/wav (HD)/JDSherbert - Ultimate UI SFX Pack - Popup Open - 1.wav" id="6_cs4dc"]

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="PotionData" format=3 uid="uid://bfw1ypwou6w2s"]
+
+[ext_resource type="Script" uid="uid://cudyaw8qj71d0" path="res://Entities/StatSystem/Scripts/stat_buff.gd" id="1_crgf1"]
+[ext_resource type="Script" uid="uid://beeq62mgvcfmg" path="res://GUI/PauseMenu/Inventory/Scripts/item_data.gd" id="2_vm6c7"]
+[ext_resource type="Resource" uid="uid://ceu3agdtvvgbw" path="res://GUI/PauseMenu/Inventory/Items/Materials/aspen_mushroom.tres" id="3_4amgb"]
+[ext_resource type="Script" uid="uid://f4eql5jyxugf" path="res://GUI/PauseMenu/Inventory/Scripts/potion_data.gd" id="3_wpqwo"]
+[ext_resource type="Texture2D" uid="uid://da23de5x5wgb4" path="res://Assets/Potions/items/item_02.png" id="4_4amgb"]
+[ext_resource type="Resource" uid="uid://pq4kep1lqlam" path="res://GUI/PauseMenu/Inventory/Items/Materials/honey_agaric_mushroom.tres" id="4_5c8yf"]
+
+[sub_resource type="Resource" id="Resource_3sdre"]
+script = ExtResource("1_crgf1")
+stat = 2
+buff_type = 1
+amount = 1.25
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0pqj"]
+atlas = ExtResource("4_4amgb")
+
+[resource]
+script = ExtResource("3_wpqwo")
+buffs = Array[ExtResource("1_crgf1")]([SubResource("Resource_3sdre")])
+recipe = Array[ExtResource("2_vm6c7")]([ExtResource("3_4amgb"), ExtResource("4_5c8yf")])
+id = &"berserk_potion"
+name = "Berserk Potion"
+description = "Raises damage for a while."
+texture = SubResource("AtlasTexture_p0pqj")
+max_stack = 5
+metadata/_custom_type_script = "uid://beeq62mgvcfmg"

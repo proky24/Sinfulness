@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3 uid="uid://2qct2iwg0hd"]
+
+[ext_resource type="Script" uid="uid://decqemx2tbrwl" path="res://GUI/PauseMenu/Inventory/Scripts/material_data.gd" id="1_wmkrb"]
+[ext_resource type="Texture2D" uid="uid://do2rj85rcc2lr" path="res://Assets/Edible_Mushrooms/items/Shaggy_Mane.png" id="2_wmkrb"]
+
+[resource]
+script = ExtResource("1_wmkrb")
+id = &"shaggy_mushroom"
+name = "Shaggy Mane"
+description = "A mushroom used in potions, never single always in pair."
+texture = ExtResource("2_wmkrb")
+max_stack = 99

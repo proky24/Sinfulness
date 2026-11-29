@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3 uid="uid://bkl31s8y3bp0w"]
+
+[ext_resource type="Script" uid="uid://decqemx2tbrwl" path="res://GUI/PauseMenu/Inventory/Scripts/material_data.gd" id="1_vaw6t"]
+[ext_resource type="Texture2D" uid="uid://dfexgga1m0gv1" path="res://Assets/Edible_Mushrooms/items/Morchella_(True_Morels).png" id="2_vaw6t"]
+
+[resource]
+script = ExtResource("1_vaw6t")
+id = &"morchella_mushroom"
+name = "Morchella"
+description = "A funnt looking mushroom used in potions."
+texture = ExtResource("2_vaw6t")
+max_stack = 99

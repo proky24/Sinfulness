@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3 uid="uid://gpvtivj5sunw"]
+
+[ext_resource type="Script" uid="uid://decqemx2tbrwl" path="res://GUI/PauseMenu/Inventory/Scripts/material_data.gd" id="1_b2667"]
+[ext_resource type="Texture2D" uid="uid://drdkd6qtaaj28" path="res://Assets/Potions/items/potion_bottle.png" id="2_7vv0i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8h3at"]
+atlas = ExtResource("2_7vv0i")
+
+[resource]
+script = ExtResource("1_b2667")
+id = &"empty_bottle"
+name = "Empty Potion Bottle"
+description = "An empty bottle for mixing potions"
+texture = SubResource("AtlasTexture_8h3at")
+max_stack = 99
+metadata/_custom_type_script = "uid://decqemx2tbrwl"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3 uid="uid://ik3g2h8v0jyh"]
+
+[ext_resource type="Script" uid="uid://decqemx2tbrwl" path="res://GUI/PauseMenu/Inventory/Scripts/material_data.gd" id="1_i5opk"]
+[ext_resource type="Texture2D" uid="uid://d2aolyjas7llk" path="res://Assets/Edible_Mushrooms/items/Shimeji.png" id="2_i5opk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c10do"]
+atlas = ExtResource("2_i5opk")
+
+[resource]
+script = ExtResource("1_i5opk")
+id = &"shimeji_mushroom"
+name = "Shimeji"
+description = "A common mushroom used in potions."
+texture = SubResource("AtlasTexture_c10do")
+max_stack = 99
+metadata/_custom_type_script = "uid://beeq62mgvcfmg"

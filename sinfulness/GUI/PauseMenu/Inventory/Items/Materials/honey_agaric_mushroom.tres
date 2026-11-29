@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3 uid="uid://pq4kep1lqlam"]
+
+[ext_resource type="Script" uid="uid://decqemx2tbrwl" path="res://GUI/PauseMenu/Inventory/Scripts/material_data.gd" id="1_kubvk"]
+[ext_resource type="Texture2D" uid="uid://cxm5s1e7f0wjb" path="res://Assets/Edible_Mushrooms/items/Honey_Agaric.png" id="2_kubvk"]
+
+[resource]
+script = ExtResource("1_kubvk")
+id = &"honey_agaric_mushroom"
+name = "Honey Agaric"
+description = "A honey coated mushroom used in potions."
+texture = ExtResource("2_kubvk")
+max_stack = 99

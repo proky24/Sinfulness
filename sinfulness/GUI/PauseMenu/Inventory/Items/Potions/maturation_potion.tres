@@ -2,12 +2,16 @@
 
 [ext_resource type="Script" uid="uid://cudyaw8qj71d0" path="res://Entities/StatSystem/Scripts/stat_buff.gd" id="1_7drku"]
 [ext_resource type="Script" uid="uid://f4eql5jyxugf" path="res://GUI/PauseMenu/Inventory/Scripts/potion_data.gd" id="1_script"]
+[ext_resource type="Script" uid="uid://beeq62mgvcfmg" path="res://GUI/PauseMenu/Inventory/Scripts/item_data.gd" id="2_cxgsh"]
 [ext_resource type="Texture2D" uid="uid://dwkt0hhcstmqn" path="res://Assets/Potions/items/item_19.png" id="2_texture"]
+[ext_resource type="Resource" uid="uid://bswpv811fs16" path="res://GUI/PauseMenu/Inventory/Items/Materials/straw_mushroom.tres" id="3_uc21n"]
+[ext_resource type="Resource" uid="uid://datvbfnqpgg8g" path="res://GUI/PauseMenu/Inventory/Items/Materials/champignon_mushroom.tres" id="4_xpls6"]
 
 [resource]
 script = ExtResource("1_script")
 duration_seconds = 0.0
 corruption_amount = -10.0
+recipe = Array[ExtResource("2_cxgsh")]([ExtResource("3_uc21n"), ExtResource("4_xpls6")])
 id = &"maturation_potion"
 name = "Maturation Potion"
 description = "Instantly lowers gathered corruption."

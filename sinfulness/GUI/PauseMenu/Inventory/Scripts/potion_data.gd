@@ -13,6 +13,8 @@ class_name PotionData extends ItemData
 ## Negative lowers corruption (Maturation).
 @export var corruption_amount: float = 0.0
 
+@export_group("Crafting")
+@export var recipe: Array[ItemData]
 
 func _init() -> void:
 	category = Category.POTION

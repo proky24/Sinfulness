@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3 uid="uid://datvbfnqpgg8g"]
+
+[ext_resource type="Script" uid="uid://decqemx2tbrwl" path="res://GUI/PauseMenu/Inventory/Scripts/material_data.gd" id="1_7x6cd"]
+[ext_resource type="Texture2D" uid="uid://bl25oef7px3qc" path="res://Assets/Edible_Mushrooms/items/Champignon.png" id="2_7x6cd"]
+
+[resource]
+script = ExtResource("1_7x6cd")
+id = &"champignon_mushroom"
+name = "Champignon "
+description = "Delicious mushroom used in potions."
+texture = ExtResource("2_7x6cd")
+max_stack = 99

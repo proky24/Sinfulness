@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PotionData" format=3 uid="uid://bqtifov34rhah"]
+
+[ext_resource type="Script" uid="uid://cudyaw8qj71d0" path="res://Entities/StatSystem/Scripts/stat_buff.gd" id="1_1xewi"]
+[ext_resource type="Script" uid="uid://beeq62mgvcfmg" path="res://GUI/PauseMenu/Inventory/Scripts/item_data.gd" id="2_36eyk"]
+[ext_resource type="Resource" uid="uid://t5u0ovcc18mh" path="res://GUI/PauseMenu/Inventory/Items/Materials/truffle_mushroom.tres" id="3_wmlk4"]
+[ext_resource type="Resource" uid="uid://2qct2iwg0hd" path="res://GUI/PauseMenu/Inventory/Items/Materials/shaggy_mushroom.tres" id="4_70xmw"]
+[ext_resource type="Script" uid="uid://f4eql5jyxugf" path="res://GUI/PauseMenu/Inventory/Scripts/potion_data.gd" id="5_tmft8"]
+[ext_resource type="Texture2D" uid="uid://3u45xb4yfncs" path="res://Assets/Potions/items/item_12.png" id="6_lkcxk"]
+
+[sub_resource type="Resource" id="Resource_e0j5e"]
+script = ExtResource("1_1xewi")
+stat = 5
+amount = 5.0
+
+[resource]
+script = ExtResource("5_tmft8")
+buffs = Array[ExtResource("1_1xewi")]([SubResource("Resource_e0j5e")])
+recipe = Array[ExtResource("2_36eyk")]([ExtResource("3_wmlk4"), ExtResource("4_70xmw")])
+id = &"fortune_teller_potion"
+name = "Fortune-Teller Potion"
+description = "Raises luck for a while."
+texture = ExtResource("6_lkcxk")
+max_stack = 5

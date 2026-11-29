@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3 uid="uid://bliyk43ccnm5o"]
+
+[ext_resource type="Script" uid="uid://decqemx2tbrwl" path="res://GUI/PauseMenu/Inventory/Scripts/material_data.gd" id="1_1hw0q"]
+[ext_resource type="Texture2D" uid="uid://b8kt4q2w1fvh2" path="res://Assets/Edible_Mushrooms/items/Medusa_Mushroom.png" id="2_1hw0q"]
+
+[resource]
+script = ExtResource("1_1hw0q")
+id = &"medusa_mushroom"
+name = "Medusa"
+description = "Rock hard mushroom used in potions."
+texture = ExtResource("2_1hw0q")
+max_stack = 99

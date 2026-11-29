@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PotionData" format=3 uid="uid://cqhsh6cyut7ho"]
+
+[ext_resource type="Script" uid="uid://cudyaw8qj71d0" path="res://Entities/StatSystem/Scripts/stat_buff.gd" id="1_vgpt6"]
+[ext_resource type="Script" uid="uid://beeq62mgvcfmg" path="res://GUI/PauseMenu/Inventory/Scripts/item_data.gd" id="2_g5vn3"]
+[ext_resource type="Script" uid="uid://f4eql5jyxugf" path="res://GUI/PauseMenu/Inventory/Scripts/potion_data.gd" id="3_f0htu"]
+[ext_resource type="Resource" uid="uid://bkl31s8y3bp0w" path="res://GUI/PauseMenu/Inventory/Items/Materials/morchella_mushroom.tres" id="3_yky8o"]
+[ext_resource type="Resource" uid="uid://bw7o3lhb4h62q" path="res://GUI/PauseMenu/Inventory/Items/Materials/indigo_mushroom.tres" id="4_ghfou"]
+[ext_resource type="Texture2D" uid="uid://bmhlgscukpxuv" path="res://Assets/Potions/items/item_20.png" id="6_etv2c"]
+
+[sub_resource type="Resource" id="Resource_jypou"]
+script = ExtResource("1_vgpt6")
+stat = 7
+amount = 5.0
+
+[resource]
+script = ExtResource("3_f0htu")
+buffs = Array[ExtResource("1_vgpt6")]([SubResource("Resource_jypou")])
+recipe = Array[ExtResource("2_g5vn3")]([ExtResource("3_yky8o"), ExtResource("4_ghfou")])
+id = &"decayed_potion"
+name = "Decayed Potion"
+description = "Raises disgrace for a while."
+texture = ExtResource("6_etv2c")
+max_stack = 5

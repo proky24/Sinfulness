@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PotionData" format=3 uid="uid://e7oqxexga7sv"]
+
+[ext_resource type="Script" uid="uid://cudyaw8qj71d0" path="res://Entities/StatSystem/Scripts/stat_buff.gd" id="1_ffpoi"]
+[ext_resource type="Script" uid="uid://beeq62mgvcfmg" path="res://GUI/PauseMenu/Inventory/Scripts/item_data.gd" id="2_lgvve"]
+[ext_resource type="Resource" uid="uid://cqkq3k1ylv86m" path="res://GUI/PauseMenu/Inventory/Items/Materials/grey_mushroom.tres" id="3_s8gj6"]
+[ext_resource type="Resource" uid="uid://c6uqevoreqmu7" path="res://GUI/PauseMenu/Inventory/Items/Materials/lobster_mushroom.tres" id="4_pvnbu"]
+[ext_resource type="Script" uid="uid://f4eql5jyxugf" path="res://GUI/PauseMenu/Inventory/Scripts/potion_data.gd" id="5_40yi2"]
+[ext_resource type="Texture2D" uid="uid://dwfnyruiyecb0" path="res://Assets/Potions/items/item_27.png" id="6_86ilh"]
+
+[resource]
+script = ExtResource("5_40yi2")
+duration_seconds = 0.0
+mana_amount = 30.0
+recipe = Array[ExtResource("2_lgvve")]([ExtResource("3_s8gj6"), ExtResource("4_pvnbu")])
+id = &"mana_potion"
+name = "Mana Potion"
+description = "Instantly restores mana."
+texture = ExtResource("6_86ilh")
+max_stack = 5

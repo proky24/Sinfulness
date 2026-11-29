@@ -1,15 +1,15 @@
 [gd_resource type="Resource" script_class="MaterialData" format=3 uid="uid://ceu3agdtvvgbw"]
 
-[ext_resource type="Script" uid="uid://decqemx2tbrwl" path="res://GUI/PauseMenu/Inventory/Scripts/material_data.gd" id="1_yy3b0"]
-[ext_resource type="Texture2D" uid="uid://580tk7dq5l2u" path="res://Assets/Edible_Mushrooms/items/Aspen.png" id="2_w0dqp"]
+[ext_resource type="Script" uid="uid://decqemx2tbrwl" path="res://GUI/PauseMenu/Inventory/Scripts/material_data.gd" id="1_uj85e"]
+[ext_resource type="Texture2D" uid="uid://580tk7dq5l2u" path="res://Assets/Edible_Mushrooms/items/Aspen.png" id="2_euk7n"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c10do"]
-atlas = ExtResource("2_w0dqp")
+atlas = ExtResource("2_euk7n")
 
 [resource]
-script = ExtResource("1_yy3b0")
+script = ExtResource("1_uj85e")
 id = &"aspen_mushroom"
-name = "Aspen Mushroom"
+name = "Aspen"
 description = "A common mushroom used in potions."
 texture = SubResource("AtlasTexture_c10do")
 max_stack = 99

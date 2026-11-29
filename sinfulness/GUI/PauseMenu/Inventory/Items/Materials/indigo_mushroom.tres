@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3 uid="uid://bw7o3lhb4h62q"]
+
+[ext_resource type="Script" uid="uid://decqemx2tbrwl" path="res://GUI/PauseMenu/Inventory/Scripts/material_data.gd" id="1_rax66"]
+[ext_resource type="Texture2D" uid="uid://courvhkd0xc27" path="res://Assets/Edible_Mushrooms/items/Indigo_Milkcap.png" id="2_rax66"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c10do"]
+atlas = ExtResource("2_rax66")
+
+[resource]
+script = ExtResource("1_rax66")
+id = &"indigo_mushroom"
+name = "Indigo "
+description = "A mystirious mushroom used in potions."
+texture = SubResource("AtlasTexture_c10do")
+max_stack = 99
+metadata/_custom_type_script = "uid://beeq62mgvcfmg"

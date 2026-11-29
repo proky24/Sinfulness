@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PotionData" format=3 uid="uid://r0webysp5tmw"]
+
+[ext_resource type="Script" uid="uid://cudyaw8qj71d0" path="res://Entities/StatSystem/Scripts/stat_buff.gd" id="1_s30ah"]
+[ext_resource type="Script" uid="uid://beeq62mgvcfmg" path="res://GUI/PauseMenu/Inventory/Scripts/item_data.gd" id="2_gr8pt"]
+[ext_resource type="Resource" uid="uid://ds7xa5a5y8b50" path="res://GUI/PauseMenu/Inventory/Items/Materials/black_mushroom.tres" id="3_x2gin"]
+[ext_resource type="Resource" uid="uid://cviovfhkpc52h" path="res://GUI/PauseMenu/Inventory/Items/Materials/maitake_mushroom.tres" id="4_nt8n0"]
+[ext_resource type="Script" uid="uid://f4eql5jyxugf" path="res://GUI/PauseMenu/Inventory/Scripts/potion_data.gd" id="5_4qr1a"]
+[ext_resource type="Texture2D" uid="uid://daqxtfl3gi120" path="res://Assets/Potions/items/item_34.png" id="6_8thc0"]
+
+[sub_resource type="Resource" id="Resource_6c5a2"]
+script = ExtResource("1_s30ah")
+stat = 3
+amount = 25.0
+
+[resource]
+script = ExtResource("5_4qr1a")
+buffs = Array[ExtResource("1_s30ah")]([SubResource("Resource_6c5a2")])
+recipe = Array[ExtResource("2_gr8pt")]([ExtResource("3_x2gin"), ExtResource("4_nt8n0")])
+id = &"turtle_potion"
+name = "Turtle Potion"
+description = "Raises durability for a while."
+texture = ExtResource("6_8thc0")
+max_stack = 5

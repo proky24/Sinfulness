@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3 uid="uid://bevpdbmn71hy4"]
+
+[ext_resource type="Script" uid="uid://decqemx2tbrwl" path="res://GUI/PauseMenu/Inventory/Scripts/material_data.gd" id="1_7frvr"]
+[ext_resource type="Texture2D" uid="uid://brl3lqey5lnwu" path="res://Assets/Edible_Mushrooms/items/Honey_Fungus.png" id="2_r0ytb"]
+
+[resource]
+script = ExtResource("1_7frvr")
+id = &"honey_mushroom"
+name = "Honey Fungus"
+description = "A honey coated mushroom used in potions."
+texture = ExtResource("2_r0ytb")
+max_stack = 99
