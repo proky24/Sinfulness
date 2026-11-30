@@ -26,6 +26,7 @@
 [ext_resource type="Texture2D" path="res://Entities/GeneralNodes/Props/Textures/vase_brown_large.tres" id="24_45jel"]
 [ext_resource type="PackedScene" uid="uid://g40pu7thn37m" path="res://Entities/GeneralNodes/Props/Chests/Chest.tscn" id="24_nx6x2"]
 [ext_resource type="Resource" uid="uid://gpvtivj5sunw" path="res://GUI/PauseMenu/Inventory/Items/Materials/empty_bottle.tres" id="25_8cxbs"]
+[ext_resource type="Resource" uid="uid://pq4kep1lqlam" path="res://GUI/PauseMenu/Inventory/Items/Materials/honey_agaric_mushroom.tres" id="25_26h4k"]
 [ext_resource type="Texture2D" path="res://Entities/GeneralNodes/Props/Textures/cluster_crates_stack.tres" id="25_k0lcm"]
 [ext_resource type="Texture2D" path="res://Entities/GeneralNodes/Props/Textures/vase_blue_small.tres" id="26_4uwpl"]
 [ext_resource type="Texture2D" path="res://Entities/GeneralNodes/Props/Textures/crate_small_dark.tres" id="27_qpuvv"]
@@ -47,6 +48,8 @@
 [ext_resource type="PackedScene" uid="uid://gp0k66mebgrm" path="res://Entities/Enemies/Parent/Enemy.tscn" id="45_nx6x2"]
 [ext_resource type="PackedScene" uid="uid://blw35pbivooqq" path="res://Entities/Enemies/ArmoredSkeleton/ArmoredSkeleton.tscn" id="46_8cxbs"]
 [ext_resource type="PackedScene" uid="uid://bi1ethxgsj4e2" path="res://GUI/PauseMenu/Inventory/Items/Item_Pick_up/ItemPickup.tscn" id="47_8cxbs"]
+[ext_resource type="Resource" uid="uid://s18uwmuc2nrl" path="res://GUI/PauseMenu/Inventory/Items/Materials/chanterelle_mushroom.tres" id="48_tfmec"]
+[ext_resource type="Resource" uid="uid://bh5aapfcoe52m" path="res://GUI/PauseMenu/Inventory/Items/Materials/bare_mushroom.tres" id="50_yfacj"]
 
 [sub_resource type="Environment" id="Environment_3gqd7"]
 background_mode = 3
@@ -282,10 +285,14 @@ amount = 0
 
 [node name="Prop" parent="Props/R2_Props" unique_id=1718021173 instance=ExtResource("24_nx6x2")]
 position = Vector2(541, 474)
+item_data = ExtResource("25_26h4k")
 
 [node name="Prop2" parent="Props/R2_Props" unique_id=2098831254 instance=ExtResource("24_nx6x2")]
 position = Vector2(512, 474)
 item_data = ExtResource("25_8cxbs")
+
+[node name="Prop3" parent="Props/R2_Props" unique_id=1193236686 instance=ExtResource("24_nx6x2")]
+position = Vector2(481, 474)
 
 [node name="R3_Props" type="Node2D" parent="Props" unique_id=1877617842]
 y_sort_enabled = true
@@ -754,3 +761,13 @@ stats = SubResource("Resource_26h4k")
 position = Vector2(552, 430)
 scale = Vector2(0.5, 0.5)
 item_data = ExtResource("25_8cxbs")
+
+[node name="ItemPickup2" parent="." unique_id=1055433688 instance=ExtResource("47_8cxbs")]
+position = Vector2(579, 430)
+scale = Vector2(0.5, 0.5)
+item_data = ExtResource("48_tfmec")
+
+[node name="ItemPickup3" parent="." unique_id=1887666709 instance=ExtResource("47_8cxbs")]
+position = Vector2(604, 430)
+scale = Vector2(0.5, 0.5)
+item_data = ExtResource("50_yfacj")
