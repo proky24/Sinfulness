@@ -45,7 +45,7 @@ func connect_target_signals() -> void:
 	target.enemy_destroyed.connect(_on_enemy_destroyed)
 	pass
 
-func _on_enemy_destroyed() -> void:
+func _on_enemy_destroyed(_hit: HitData) -> void:
 	disconnect_target_signals()
 	in_range.erase(target)
 	target = null
@@ -57,9 +57,9 @@ func _on_enemy_destroyed() -> void:
 			target.effects_player.play("E_1")
 	pass
 
-func _on_enemy_damaged() -> void:
+func _on_enemy_damaged(_hit: HitData) -> void:
 	if target.stats.health < target.stats.get_stat(target.stats.Stat.MAX_HEALTH) * 0.5: #get_power() so bigger stat means bigger percantage)
-		target.execute()
+		target.execute(_hit)
 	pass	
 
 func _on_buff_timer_timeout() -> void:

@@ -85,10 +85,10 @@ func _take_damage(hit: HitData) -> void:
 		enemy_damaged.emit(hit)
 	pass
 
-func execute() -> void:
+func execute(hit: HitData) -> void:
 	stats.kill()
 	GlobalPlayerManager.player_stats.add_orbs(stats.orb_reward)
-	enemy_destroyed.emit()
+	enemy_destroyed.emit(hit)
 	pass
 
 func update_hurtbox_dir( new_dir: Vector2 ) -> void:
