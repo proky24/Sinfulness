@@ -27,6 +27,9 @@ func change_state(new_state: State) -> void:
 	if new_state == null || new_state == curr_state:
 		return
 	
+	if curr_state == StateDestroy:
+		return
+
 	if curr_state:
 		curr_state.exit()
 	

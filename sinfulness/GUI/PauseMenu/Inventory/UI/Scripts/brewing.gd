@@ -87,7 +87,9 @@ func _on_brew_progress(_value: float) -> void:
 		GlobalInventory.add_item(desired_potion)
 		used_items = []
 		second_mushroom = null
+		GlobalPlayerManager.player_stats.add_orbs(desired_potion.reward_orbs)
 		desired_potion = null
+
 
 		state = brewing_state.EMPTY
 	pass

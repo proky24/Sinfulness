@@ -36,6 +36,9 @@ func initialize(_enemy: Enemy) -> void:
 func change_state(new_state: EnemyState) -> void:
 	if new_state == null || new_state == curr_state:
 		return
+
+	if curr_state is EnemyStateDestroy:
+		return
 	
 	if curr_state:
 		curr_state.exit()

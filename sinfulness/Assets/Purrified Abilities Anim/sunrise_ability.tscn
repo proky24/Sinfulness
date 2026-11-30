@@ -318,6 +318,7 @@ libraries/ = SubResource("AnimationLibrary_fblha")
 volume_db = -5.0
 
 [node name="HurtBox" parent="." unique_id=704887434 instance=ExtResource("4_wkimx")]
+collision_mask = 256
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=512303097]
 shape = SubResource("CircleShape2D_at0kr")

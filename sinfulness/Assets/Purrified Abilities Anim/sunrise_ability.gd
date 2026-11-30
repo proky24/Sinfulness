@@ -8,6 +8,7 @@ var parent: Node
 func _ready() -> void:
     parent = get_parent()
     animation_player.animation_finished.connect(_on_animation_finished)
+    hurt_box.source_stats = GlobalPlayerManager.player_stats
 
 
 func shoot(_degrees: int) -> void:

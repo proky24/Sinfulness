@@ -15,6 +15,7 @@ class_name PotionData extends ItemData
 
 @export_group("Crafting")
 @export var recipe: Array[ItemData]
+@export var reward_orbs: int = 300
 
 func _init() -> void:
 	category = Category.POTION
