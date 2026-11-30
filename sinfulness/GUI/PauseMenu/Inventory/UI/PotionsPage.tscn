@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://cn1k8hptah5jn" path="res://Assets/UI pack/Individual files/1x/Sliders & Bars/Slider01_Bar01.png" id="9_aox51"]
 [ext_resource type="Resource" uid="uid://mi654wesy6e0" path="res://GUI/PauseMenu/Inventory/Items/Potions/maturation_potion.tres" id="9_wv0fw"]
 [ext_resource type="Resource" uid="uid://bqtifov34rhah" path="res://GUI/PauseMenu/Inventory/Items/Potions/fortune_teller_potion.tres" id="10_hw68x"]
+[ext_resource type="Theme" uid="uid://bijs0xpj6f8rg" path="res://GUI/PauseMenu/Inventory/UI/inventory_theme.tres" id="19_ieqx8"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gvkuw"]
 texture = ExtResource("5_0yart")
@@ -188,3 +189,11 @@ texture_under = ExtResource("8_44le6")
 texture_progress = ExtResource("9_aox51")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="RightPage/Column/AlchemyArea" unique_id=24341158]
+
+[node name="Label" type="Label" parent="RightPage/Column/AlchemyArea" unique_id=26925931]
+layout_mode = 0
+offset_left = 14.0
+offset_top = -35.0
+offset_right = 54.0
+offset_bottom = -12.0
+theme = ExtResource("19_ieqx8")

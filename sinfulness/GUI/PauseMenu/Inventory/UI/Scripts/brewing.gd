@@ -1,9 +1,8 @@
 class_name Brewing extends Control
 
 signal slot_chosen(item: ItemData)
-signal crafting_potion(potion: PotionData, already_have: MaterialData)
 
-enum brewing_state{EMPTY, BREWING, HALFWAY}
+enum brewing_state{EMPTY, BOTTLE_IN, BREWING, HALFWAY}
 var state = brewing_state.EMPTY
 
 @onready var bottle_icon: TextureRect = %BottleIcon
@@ -19,6 +18,7 @@ var brew_time: float = 1.5
 var item: ItemData = null
 
 var desired_potion: PotionData = null
+var second_mushroom: MaterialData = null
 
 var tween_to_kill: Tween = null
 
@@ -26,8 +26,33 @@ func _init() -> void:
 	slot_chosen.connect(_on_slot_chosen)
 	pass
 
-func is_brewing_possible() -> void:
-	if used_items.size() >= 2:
+func try_add(_material: MaterialData) -> bool:
+	match state:
+		brewing_state.EMPTY:
+			if _material.id == &"empty_bottle":
+				state = brewing_state.BOTTLE_IN
+				bottle_icon.texture = _material.texture
+				_on_slot_chosen(_material)
+				return true
+		brewing_state.BOTTLE_IN:
+			if _material.id != &"empty_bottle":
+				state = brewing_state.BREWING
+				ingredient_slot.texture = _material.texture
+				_on_slot_chosen(_material)
+				return true
+			return false
+		brewing_state.HALFWAY:
+			if _material.id == second_mushroom.id:
+				ingredient_slot.texture = _material.texture
+				_on_slot_chosen(_material)
+				return true
+		brewing_state.BREWING:
+			return false
+	#potions_page.label.text = "try adding bottle first"
+	return false
+
+func brew() -> void:
+	if state == brewing_state.BREWING or state == brewing_state.HALFWAY:
 		var tween: Tween = create_tween()
 		tween_to_kill = tween
 
@@ -41,7 +66,9 @@ func find_crafted_potion(mushroom: MaterialData) -> PotionData:
 		for j in p.recipe:
 			if j == mushroom:
 				desired_potion = p
-	crafting_potion.emit(desired_potion, mushroom)
+				var recipe = p.recipe.duplicate()
+				recipe.erase(mushroom)
+				second_mushroom = recipe[0]
 	return desired_potion
 
 func _on_brew_progress(_value: float) -> void:
@@ -59,7 +86,8 @@ func _on_brew_progress(_value: float) -> void:
 			GlobalInventory.remove_item(i)
 		GlobalInventory.add_item(desired_potion)
 		used_items = []
-		potions_page.second_mushroom = null
+		second_mushroom = null
+		desired_potion = null
 
 		state = brewing_state.EMPTY
 	pass
@@ -75,10 +103,10 @@ func _on_slot_chosen(_item: ItemData) -> void:
 	item = _item
 	used_items.append(item)
 
-	if item.id != &"empty_bottle":
+	if item.id != &"empty_bottle" and desired_potion == null:
 		find_crafted_potion(item)
 
-	is_brewing_possible()
+	brew()
 	pass
 
 	
