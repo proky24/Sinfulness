@@ -15,6 +15,7 @@ func _ready() -> void:
 func trigger() -> void:
 	reset_called = false
 	for c in sunrise_ability:
+		c.hurt_box.damage_multiplier = get_power()
 		if degrees < 360:
 			c.shoot(degrees)
 			degrees += 30
