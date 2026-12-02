@@ -20,6 +20,7 @@ atlas = ExtResource("4_4amgb")
 script = ExtResource("3_wpqwo")
 buffs = Array[ExtResource("1_crgf1")]([SubResource("Resource_3sdre")])
 recipe = Array[ExtResource("2_vm6c7")]([ExtResource("3_4amgb"), ExtResource("4_5c8yf")])
+anim_name = "berserk"
 id = &"berserk_potion"
 name = "Berserk Potion"
 description = "Raises damage for a while."

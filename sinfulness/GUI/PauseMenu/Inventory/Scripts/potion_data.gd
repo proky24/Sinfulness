@@ -17,6 +17,9 @@ class_name PotionData extends ItemData
 @export var recipe: Array[ItemData]
 @export var reward_orbs: int = 300
 
+@export_group("Animation")
+@export var anim_name: String = ""
+
 func _init() -> void:
 	category = Category.POTION
 	max_stack = 5
@@ -42,4 +45,6 @@ func use(user: Node) -> bool:
 			player_stats.add_corruption(corruption_amount)
 	if not is_instant() and not buffs.is_empty():
 		stats.add_buffs(buffs, get_key())
+	if anim_name != "":
+		GlobalPlayerManager.player.effects_player.play(anim_name)
 	return true

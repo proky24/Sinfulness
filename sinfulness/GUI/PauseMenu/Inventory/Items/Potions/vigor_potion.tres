@@ -16,6 +16,7 @@ amount = 1.25
 script = ExtResource("5_v5ee2")
 buffs = Array[ExtResource("1_g0yfp")]([SubResource("Resource_yyo2g")])
 recipe = Array[ExtResource("2_qv43t")]([ExtResource("3_a11vq"), ExtResource("4_g0yfp")])
+anim_name = "vigor"
 id = &"vigor_potion"
 name = "Vigor Potion"
 description = "Raises max health for a while."

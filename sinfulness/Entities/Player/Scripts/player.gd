@@ -12,6 +12,7 @@ var stats: PlayerStats:
 @onready var state_machine: PlayerStateMachine = $StateMachine
 @onready var destroy: StateDestroy = $"StateMachine/Destroy"
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var effects_player: AnimationPlayer = $EffetcsPlayer
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var hit_box: HitBox = $Interactions/HitBox
 @onready var hurt_box: HurtBox = $Interactions/HurtBox

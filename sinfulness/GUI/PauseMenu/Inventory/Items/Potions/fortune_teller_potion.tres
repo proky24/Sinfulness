@@ -16,6 +16,7 @@ amount = 5.0
 script = ExtResource("5_tmft8")
 buffs = Array[ExtResource("1_1xewi")]([SubResource("Resource_e0j5e")])
 recipe = Array[ExtResource("2_36eyk")]([ExtResource("3_wmlk4"), ExtResource("4_70xmw")])
+anim_name = "fortune_teller"
 id = &"fortune_teller_potion"
 name = "Fortune-Teller Potion"
 description = "Raises luck for a while."

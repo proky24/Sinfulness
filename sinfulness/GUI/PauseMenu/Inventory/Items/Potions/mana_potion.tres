@@ -12,6 +12,7 @@ script = ExtResource("5_40yi2")
 duration_seconds = 0.0
 mana_amount = 30.0
 recipe = Array[ExtResource("2_lgvve")]([ExtResource("3_s8gj6"), ExtResource("4_pvnbu")])
+anim_name = "mana"
 id = &"mana_potion"
 name = "Mana Potion"
 description = "Instantly restores mana."

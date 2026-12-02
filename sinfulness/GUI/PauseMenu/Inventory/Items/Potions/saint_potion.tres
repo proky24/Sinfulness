@@ -16,6 +16,7 @@ amount = 5.0
 script = ExtResource("5_iuo80")
 buffs = Array[ExtResource("1_x3v6g")]([SubResource("Resource_wmll6")])
 recipe = Array[ExtResource("2_nbe7w")]([ExtResource("3_cuxeh"), ExtResource("4_x3v6g")])
+anim_name = "saint"
 id = &"saint_potion"
 name = "Saint Potion"
 description = "Raises faith for a while."

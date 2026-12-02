@@ -16,6 +16,7 @@ amount = 25.0
 script = ExtResource("5_4qr1a")
 buffs = Array[ExtResource("1_s30ah")]([SubResource("Resource_6c5a2")])
 recipe = Array[ExtResource("2_gr8pt")]([ExtResource("3_x2gin"), ExtResource("4_nt8n0")])
+anim_name = "turtle"
 id = &"turtle_potion"
 name = "Turtle Potion"
 description = "Raises durability for a while."

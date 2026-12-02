@@ -16,6 +16,7 @@ amount = 5.0
 script = ExtResource("3_f0htu")
 buffs = Array[ExtResource("1_vgpt6")]([SubResource("Resource_jypou")])
 recipe = Array[ExtResource("2_g5vn3")]([ExtResource("3_yky8o"), ExtResource("4_ghfou")])
+anim_name = "decay"
 id = &"decayed_potion"
 name = "Decayed Potion"
 description = "Raises disgrace for a while."

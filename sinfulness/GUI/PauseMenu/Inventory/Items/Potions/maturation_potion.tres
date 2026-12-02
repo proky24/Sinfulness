@@ -12,6 +12,7 @@ script = ExtResource("1_script")
 duration_seconds = 0.0
 corruption_amount = -10.0
 recipe = Array[ExtResource("2_cxgsh")]([ExtResource("3_uc21n"), ExtResource("4_xpls6")])
+anim_name = "maturation"
 id = &"maturation_potion"
 name = "Maturation Potion"
 description = "Instantly lowers gathered corruption."
