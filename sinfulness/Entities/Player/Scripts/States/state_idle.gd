@@ -34,8 +34,15 @@ func _handle_input(event: InputEvent) -> State:
 	elif event.is_action_pressed("switch_stance"):
 		if ability.stance == ability.Stances.PURRIFIED:
 			ability.stance = ability.Stances.CORRUPTED
+
+			PlayerHud.abilities_dispaly.switch_sprites(ability.stance)
+			PlayerHud.appear()
 		else:
 			ability.stance = ability.Stances.PURRIFIED
+
+			PlayerHud.abilities_dispaly.switch_sprites(ability.stance)
+			PlayerHud.appear()
+		ability.show_cooldowns()
 		return null
 	elif event.is_action_pressed("first_ability") or event.is_action_pressed("second_ability") or event.is_action_pressed("third_ability"):
 		ability.event = event.as_text()

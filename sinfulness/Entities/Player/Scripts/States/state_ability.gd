@@ -62,8 +62,14 @@ func activate(_ability: Ability) -> void:
 	else:
 		player.update_animation(event + "_" + str(stance))
 	_ability.trigger()
-
+	PlayerHud.abilities_dispaly.cooldown_animation(_ability)
 	player_stats.spend_mana(_ability.mana_cost)
+	pass
+
+func show_cooldowns() -> void:
+	for c in children:
+		if c.stance == stance:
+			PlayerHud.abilities_dispaly.cooldown_animation(c)
 	pass
 
 func exit() -> void:

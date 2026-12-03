@@ -12,6 +12,10 @@
 [ext_resource type="Theme" uid="uid://bijs0xpj6f8rg" path="res://GUI/PauseMenu/Inventory/UI/inventory_theme.tres" id="10_3duxl"]
 [ext_resource type="Texture2D" uid="uid://klykftwdqoec" path="res://Assets/UI pack/Individual files/1x/Buttons/Button_04A_Normal.png" id="11_j8c5h"]
 [ext_resource type="Script" uid="uid://b71feexp41mw4" path="res://GUI/PlayerHUD/orbs_shower.gd" id="12_kee4l"]
+[ext_resource type="Texture2D" uid="uid://cun7cgi1m7n26" path="res://Assets/UI pack/Individual files/1x/AbilityIcons/Cleanse_icon.png" id="13_eaaok"]
+[ext_resource type="Script" uid="uid://p148byg1y31o" path="res://GUI/PlayerHUD/abilities_display.gd" id="13_sltv2"]
+[ext_resource type="Texture2D" uid="uid://c8mwxisnib330" path="res://Assets/UI pack/Individual files/1x/AbilityIcons/Sunrise_icon.png" id="14_sltv2"]
+[ext_resource type="Texture2D" uid="uid://bs6u57b8l3nju" path="res://Assets/UI pack/Individual files/1x/AbilityIcons/GodsSoldier_icon.png" id="15_ludp0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vbnnc"]
 atlas = ExtResource("2_vma1f")
@@ -150,6 +154,34 @@ theme = ExtResource("10_3duxl")
 text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="VBoxContainer" type="HBoxContainer" parent="Control" unique_id=916517342]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 150.0
+offset_top = 80.0
+offset_right = 198.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+script = ExtResource("13_sltv2")
+
+[node name="Q" type="TextureRect" parent="Control/VBoxContainer" unique_id=1063266135]
+layout_mode = 2
+texture = ExtResource("13_eaaok")
+
+[node name="E" type="TextureRect" parent="Control/VBoxContainer" unique_id=815319842]
+layout_mode = 2
+texture = ExtResource("14_sltv2")
+
+[node name="X" type="TextureRect" parent="Control/VBoxContainer" unique_id=1491947251]
+layout_mode = 2
+texture = ExtResource("15_ludp0")
 
 [node name="Timer" type="Timer" parent="." unique_id=1422412083]
 one_shot = true

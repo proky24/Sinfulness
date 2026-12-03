@@ -7,6 +7,7 @@ extends CanvasLayer
 @onready var hp_bar: TextureProgressBar = $Control/Node/HPBar
 @onready var mana_bar: TextureProgressBar = $Control/Node2/ManaBar
 @onready var displayed_potion: TextureRect = $Control/Node3/TextureRect/DisplayedPotion
+@onready var abilities_dispaly: AbilitiesDisplay = $Control/VBoxContainer
 
 @export var dissapear_time: float = 4.0
 ## Seconds a bar takes to slide to a new value.
@@ -14,6 +15,7 @@ extends CanvasLayer
 
 var player : Player = null
 var sections = null
+var abilities_section = null
 
 var _stats: PlayerStats = null
 var _hp_tween: Tween
@@ -24,7 +26,7 @@ func _ready() -> void:
 	timer.wait_time = dissapear_time
 	timer.timeout.connect(dissapear)
 	sections = control.get_children()
-
+	abilities_section = get_node("Control/VBoxContainer").get_children()
 	displayed_potion.potion_cycled.connect(appear)
 	pass # Replace with function body.
 
@@ -53,7 +55,6 @@ func appear() -> void:
 			for c in sections[s].get_children():
 				c.visible = true
 	)
-
 
 func dissapear() -> void:
 	var tween = create_tween()
