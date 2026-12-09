@@ -26,6 +26,7 @@ GlobalInventory="*uid://yrj7redgsjji"
 FpsShower="*uid://42f24v2cfnl8"
 HitStopManager="*uid://culwl1y4pg4sf"
 GlobalEffectsManager="*uid://4bvp1jn0l6dp"
+GlobalCorruptionManager="*uid://ps38hlbi67uv"
 
 [display]
 

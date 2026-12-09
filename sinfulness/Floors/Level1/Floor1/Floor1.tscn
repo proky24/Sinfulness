@@ -45,8 +45,8 @@
 [ext_resource type="PackedScene" uid="uid://f3lrpt0y6v4f" path="res://Floors/PlayerSpawn/PlayerSpawn.tscn" id="40_8prfk"]
 [ext_resource type="Script" uid="uid://b1cy3xxe2mwic" path="res://Entities/StatSystem/Scripts/enemy_stats.gd" id="42_7imuu"]
 [ext_resource type="PackedScene" uid="uid://bqla40c8en75b" path="res://Entities/Enemies/Bat/Bat.tscn" id="42_kbphs"]
-[ext_resource type="PackedScene" uid="uid://gp0k66mebgrm" path="res://Entities/Enemies/Parent/Enemy.tscn" id="45_nx6x2"]
 [ext_resource type="PackedScene" uid="uid://blw35pbivooqq" path="res://Entities/Enemies/ArmoredSkeleton/ArmoredSkeleton.tscn" id="46_8cxbs"]
+[ext_resource type="PackedScene" uid="uid://skbcp0pbl02s" path="res://Entities/Enemies/Skeleton/Skeleton.tscn" id="46_26h4k"]
 [ext_resource type="PackedScene" uid="uid://bi1ethxgsj4e2" path="res://GUI/PauseMenu/Inventory/Items/Item_Pick_up/ItemPickup.tscn" id="47_8cxbs"]
 [ext_resource type="Resource" uid="uid://s18uwmuc2nrl" path="res://GUI/PauseMenu/Inventory/Items/Materials/chanterelle_mushroom.tres" id="48_tfmec"]
 [ext_resource type="Resource" uid="uid://bh5aapfcoe52m" path="res://GUI/PauseMenu/Inventory/Items/Materials/bare_mushroom.tres" id="50_yfacj"]
@@ -70,7 +70,7 @@ spread = 80.0
 gravity = Vector3(0, 35, 0)
 color = Color(0.20871013, 0.20871016, 0.20871013, 1)
 
-[sub_resource type="Resource" id="Resource_tfmec"]
+[sub_resource type="Resource" id="Resource_yfacj"]
 resource_local_to_scene = true
 script = ExtResource("42_7imuu")
 orb_reward = 12
@@ -78,7 +78,7 @@ base_max_health = 10.0
 base_damage = 5.0
 base_durability = 0.0
 
-[sub_resource type="Resource" id="Resource_o8dmx"]
+[sub_resource type="Resource" id="Resource_kne1l"]
 resource_local_to_scene = true
 script = ExtResource("42_7imuu")
 orb_reward = 2000
@@ -87,6 +87,62 @@ base_damage = 8.0
 base_durability = 0.0
 
 [sub_resource type="Resource" id="Resource_26h4k"]
+resource_local_to_scene = true
+script = ExtResource("42_7imuu")
+orb_reward = 2000
+base_max_health = 30.0
+base_damage = 8.0
+base_durability = 0.0
+
+[sub_resource type="Resource" id="Resource_likss"]
+resource_local_to_scene = true
+script = ExtResource("42_7imuu")
+orb_reward = 2000
+base_max_health = 30.0
+base_damage = 8.0
+base_durability = 0.0
+
+[sub_resource type="Resource" id="Resource_n3cqi"]
+resource_local_to_scene = true
+script = ExtResource("42_7imuu")
+orb_reward = 2000
+base_max_health = 30.0
+base_damage = 8.0
+base_durability = 0.0
+
+[sub_resource type="Resource" id="Resource_gjjw1"]
+resource_local_to_scene = true
+script = ExtResource("42_7imuu")
+orb_reward = 2000
+base_max_health = 30.0
+base_damage = 8.0
+base_durability = 0.0
+
+[sub_resource type="Resource" id="Resource_56cbp"]
+resource_local_to_scene = true
+script = ExtResource("42_7imuu")
+orb_reward = 2000
+base_max_health = 30.0
+base_damage = 8.0
+base_durability = 0.0
+
+[sub_resource type="Resource" id="Resource_eqlrb"]
+resource_local_to_scene = true
+script = ExtResource("42_7imuu")
+orb_reward = 2000
+base_max_health = 30.0
+base_damage = 8.0
+base_durability = 0.0
+
+[sub_resource type="Resource" id="Resource_par4r"]
+resource_local_to_scene = true
+script = ExtResource("42_7imuu")
+orb_reward = 2000
+base_max_health = 30.0
+base_damage = 8.0
+base_durability = 0.0
+
+[sub_resource type="Resource" id="Resource_cn2q2"]
 resource_local_to_scene = true
 script = ExtResource("42_7imuu")
 orb_reward = 50
@@ -747,15 +803,43 @@ position = Vector2(566, 334)
 
 [node name="Enemy" parent="." unique_id=302399371 instance=ExtResource("42_kbphs")]
 position = Vector2(447, 327)
-stats = SubResource("Resource_tfmec")
+stats = SubResource("Resource_yfacj")
 
-[node name="Enemy3" parent="." unique_id=543959193 instance=ExtResource("45_nx6x2")]
+[node name="Enemy3" parent="." unique_id=1279872010 instance=ExtResource("46_26h4k")]
 position = Vector2(502, 302)
-stats = SubResource("Resource_o8dmx")
+stats = SubResource("Resource_kne1l")
+
+[node name="Enemy5" parent="." unique_id=1890153277 instance=ExtResource("46_26h4k")]
+position = Vector2(435, 124)
+stats = SubResource("Resource_26h4k")
+
+[node name="Enemy6" parent="." unique_id=393526462 instance=ExtResource("46_26h4k")]
+position = Vector2(824, 150)
+stats = SubResource("Resource_likss")
+
+[node name="Enemy7" parent="." unique_id=1479821192 instance=ExtResource("46_26h4k")]
+position = Vector2(128, 168)
+stats = SubResource("Resource_n3cqi")
+
+[node name="Enemy8" parent="." unique_id=415925002 instance=ExtResource("46_26h4k")]
+position = Vector2(131, 600)
+stats = SubResource("Resource_gjjw1")
+
+[node name="Enemy9" parent="." unique_id=496808950 instance=ExtResource("46_26h4k")]
+position = Vector2(479, 645)
+stats = SubResource("Resource_56cbp")
+
+[node name="Enemy10" parent="." unique_id=325555504 instance=ExtResource("46_26h4k")]
+position = Vector2(809, 657)
+stats = SubResource("Resource_eqlrb")
+
+[node name="Enemy11" parent="." unique_id=1096756982 instance=ExtResource("46_26h4k")]
+position = Vector2(791, 422)
+stats = SubResource("Resource_par4r")
 
 [node name="Enemy4" parent="." unique_id=1216792454 instance=ExtResource("46_8cxbs")]
 position = Vector2(410, 416)
-stats = SubResource("Resource_26h4k")
+stats = SubResource("Resource_cn2q2")
 
 [node name="ItemPickup" parent="." unique_id=571728565 instance=ExtResource("47_8cxbs")]
 position = Vector2(552, 430)

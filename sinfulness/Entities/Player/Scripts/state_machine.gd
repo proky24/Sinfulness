@@ -27,7 +27,8 @@ func change_state(new_state: State) -> void:
 	if new_state == null || new_state == curr_state:
 		return
 	
-	if curr_state == StateDestroy or curr_state == StateAbility:
+	# The death animation can't be interrupted; _die() leaves the state after it ends.
+	if (curr_state is StateDestroy and not curr_state.death_anim_done) or curr_state == StateAbility:
 		return
 
 	if curr_state:

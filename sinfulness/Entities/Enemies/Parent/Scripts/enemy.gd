@@ -6,6 +6,8 @@ signal enemy_destroyed(hit: HitData)
 
 ## Template. Each enemy works on its own copy, so enemies sharing a .tres do not share health.
 @export var stats: EnemyStats
+## At Abyssal corruption this enemy runs from the player and never attacks.
+@export var flees_when_abyssal: bool = false
 
 var direction: Vector2 = Vector2.ZERO
 var cardinal_dir: Vector2 = Vector2.DOWN
@@ -67,6 +69,10 @@ func set_direction(_new_dir: Vector2) -> bool:
 	elif cardinal_dir == Vector2.RIGHT:
 		sprite.scale.x = 1
 	return true
+
+## Reads the tier on every call, so enemies spawned after the tier changed behave the same.
+func is_fleeing() -> bool:
+	return flees_when_abyssal and GlobalCorruptionManager.tier == GlobalCorruptionManager.Tier.ABYSSAL
 
 func update_animation(state : String) -> void:
 	animation_player.play(state)

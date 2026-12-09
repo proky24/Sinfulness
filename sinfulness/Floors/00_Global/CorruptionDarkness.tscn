@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cowsbf5twwxck"]
+
+[ext_resource type="Script" uid="uid://c6ov5b6pat7fx" path="res://Floors/00_Global/corruption_darkness.gd" id="1_mfae8"]
+[ext_resource type="Shader" uid="uid://cnnq6vu4m5oxr" path="res://Floors/00_Global/corruption_darkness.gdshader" id="2_sexfv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kkuhl"]
+shader = ExtResource("2_sexfv")
+shader_parameter/intensity = 0.0
+shader_parameter/tint = Color(0, 0, 0, 1)
+shader_parameter/edge_start = 0.25
+shader_parameter/cracks = 0.0
+shader_parameter/crack_color = Color(0.3, 0.5, 1, 0.9)
+shader_parameter/crack_reach = 0.28
+shader_parameter/crack_scale = 7.0
+shader_parameter/crack_width = 0.025
+shader_parameter/crack_density = 0.35
+shader_parameter/pixel_grid = Vector2(640, 360)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mfae8"]
+shader = ExtResource("2_sexfv")
+shader_parameter/intensity = 0.0
+shader_parameter/tint = Color(0, 0, 0, 1)
+shader_parameter/edge_start = 0.25
+shader_parameter/cracks = 0.0
+shader_parameter/crack_color = Color(0.3, 0.5, 1, 0.9)
+shader_parameter/crack_reach = 0.28
+shader_parameter/crack_scale = 7.0
+shader_parameter/crack_width = 0.025
+shader_parameter/crack_density = 0.35
+shader_parameter/pixel_grid = Vector2(640, 360)
+
+[node name="CorruptionDarkness" type="CanvasLayer" unique_id=1983848058]
+process_mode = 3
+script = ExtResource("1_mfae8")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=464532449]
+material = SubResource("ShaderMaterial_kkuhl")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Cracks" type="CanvasLayer" parent="." unique_id=195400339]
+layer = 2
+
+[node name="ColorRect" type="ColorRect" parent="Cracks" unique_id=1398235535]
+material = SubResource("ShaderMaterial_mfae8")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

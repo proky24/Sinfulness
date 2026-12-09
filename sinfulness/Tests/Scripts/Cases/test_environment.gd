@@ -1,7 +1,7 @@
 extends TestCase
 ## Smoke test: things execute_code cannot reach work inside a test case.
 
-const POTION_PATH: String = "res://GUI/PauseMenu/Inventory/Items/potion.tres"
+const POTION_PATH: String = "res://GUI/PauseMenu/Inventory/Items/Potions/berserk_potion.tres"
 
 
 func test_resource_loader_reachable() -> void:

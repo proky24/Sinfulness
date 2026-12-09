@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bs8k2c16dcd2e" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Bat/Bat/Bat.png" id="3_n2bx7"]
 [ext_resource type="AudioStream" uid="uid://ivhdsq53fixv" path="res://Assets/Weapon SFX Pack/WAV/Katana/Katana_Swing_04.wav" id="4_08x7j"]
 
-[sub_resource type="Resource" id="Resource_0rp1q"]
+[sub_resource type="Resource" id="Resource_0330n"]
 resource_local_to_scene = true
 script = ExtResource("2_n2bx7")
 orb_reward = 12
@@ -228,7 +228,8 @@ _data = {
 }
 
 [node name="Enemy" unique_id=1279872010 instance=ExtResource("1_parent")]
-stats = SubResource("Resource_0rp1q")
+stats = SubResource("Resource_0330n")
+flees_when_abyssal = true
 
 [node name="AnimationPlayer" parent="." index="0" unique_id=1952738428]
 libraries/ = SubResource("AnimationLibrary_ruuuf")

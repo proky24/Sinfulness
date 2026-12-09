@@ -4,16 +4,16 @@ extends TestCase
 const ITEMS_DIR: String = "res://GUI/PauseMenu/Inventory/Items/"
 const STARTING_INVENTORY_PATH: String = "res://GUI/PauseMenu/Inventory/starting_inventory.tres"
 
-var berserk: PotionData = load(ITEMS_DIR + "potion.tres")
-var maturation: PotionData = load(ITEMS_DIR + "maturation_potion.tres")
-var aspen: MaterialData = load(ITEMS_DIR + "mushroom.tres")
-var chanterelle: MaterialData = load(ITEMS_DIR + "chanterelle.tres")
-var scroll: LoreData = load(ITEMS_DIR + "torn_scroll.tres")
-var key: KeyData = load(ITEMS_DIR + "rusty_key.tres")
-var helmet: ArmorData = load(ITEMS_DIR + "sainted_helmet.tres")
-var chestplate: ArmorData = load(ITEMS_DIR + "decayed_chestplate.tres")
-var gauntlets: ArmorData = load(ITEMS_DIR + "sainted_gauntlets.tres")
-var boots: ArmorData = load(ITEMS_DIR + "decayed_boots.tres")
+var berserk: PotionData = load(ITEMS_DIR + "Potions/berserk_potion.tres")
+var maturation: PotionData = load(ITEMS_DIR + "Potions/maturation_potion.tres")
+var aspen: MaterialData = load(ITEMS_DIR + "Materials/aspen_mushroom.tres")
+var chanterelle: MaterialData = load(ITEMS_DIR + "Materials/chanterelle_mushroom.tres")
+var scroll: LoreData = load(ITEMS_DIR + "Lore/torn_scroll.tres")
+var key: KeyData = load(ITEMS_DIR + "Key/rusty_key.tres")
+var helmet: ArmorData = load(ITEMS_DIR + "Armor/sainted_helmet.tres")
+var chestplate: ArmorData = load(ITEMS_DIR + "Armor/decayed_chestplate.tres")
+var gauntlets: ArmorData = load(ITEMS_DIR + "Armor/sainted_gauntlets.tres")
+var boots: ArmorData = load(ITEMS_DIR + "Armor/decayed_boots.tres")
 
 
 func test_items_load_as_subclasses() -> void:
@@ -67,9 +67,9 @@ func test_unique_items_refuse_second_copy() -> void:
 func test_get_slots_filters_by_category() -> void:
 	var inventory: InventoryData = (load(STARTING_INVENTORY_PATH) as InventoryData).duplicate(true)
 	assert_eq(inventory.get_slots([ItemData.Category.LORE, ItemData.Category.KEY]).size(), 2, "Inventory tab")
-	assert_eq(inventory.get_slots([ItemData.Category.POTION, ItemData.Category.MATERIAL]).size(), 9, "Potions tab (7 potions, 2 materials)")
+	assert_eq(inventory.get_slots([ItemData.Category.POTION, ItemData.Category.MATERIAL]).size(), 7, "Potions tab (7 potions, no materials)")
 	assert_eq(inventory.get_slots([ItemData.Category.ARMOR]).size(), 4, "Loadout tab")
-	assert_eq(inventory.get_slots().size(), 15, "no filter")
+	assert_eq(inventory.get_slots().size(), 13, "no filter")
 	for slot: SlotData in inventory.get_slots([ItemData.Category.POTION]):
 		assert_true(slot.item_data is PotionData)
 
@@ -170,7 +170,7 @@ func test_potion_buff_ends_with_its_timer() -> void:
 	await wait_seconds(0.3)  # let the previous test's cooldown run out
 	_reset_global(InventoryData.new())
 	var stats: PlayerStats = GlobalPlayerManager.player_stats
-	var turtle: PotionData = (load(ITEMS_DIR + "turtle_potion.tres") as PotionData).duplicate()
+	var turtle: PotionData = (load(ITEMS_DIR + "Potions/turtle_potion.tres") as PotionData).duplicate()
 	turtle.duration_seconds = 0.3
 	var durability: float = stats.get_stat(Stats.Stat.DURABILITY)
 	GlobalInventory.add_item(turtle, 1)

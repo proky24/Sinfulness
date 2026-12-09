@@ -27,12 +27,12 @@ func switch_sprites(stance: int) -> void:
 	if stance == 0:
 			var i = 0
 			for s in purr_sprites:
-				texture_rects[i].texture = s
+				texture_rects[i].texture = PlayerHud.hud_texture(s)
 				i += 1
 	else:
 		var i = 0
 		for s in corr_sprites:
-			texture_rects[i].texture = s
+			texture_rects[i].texture = PlayerHud.hud_texture(s)
 			i += 1
 	pass
 

@@ -4,8 +4,8 @@ extends TestCase
 
 const PLAYER_STATS_PATH: String = "res://Entities/Player/player_stats.tres"
 const ENEMY_STATS_PATH: String = "res://Entities/Enemies/Parent/enemy_stats.tres"
-const ITEMS_DIR: String = "res://GUI/PauseMenu/Inventory/Items/"
-const HELMET_PATH: String = ITEMS_DIR + "sainted_helmet.tres"
+const ITEMS_DIR: String = "res://GUI/PauseMenu/Inventory/Items/Potions/"
+const HELMET_PATH: String = "res://GUI/PauseMenu/Inventory/Items/Armor/sainted_helmet.tres"
 
 const ADD: StatBuff.BuffType = StatBuff.BuffType.ADD
 const MULTIPLY: StatBuff.BuffType = StatBuff.BuffType.MULTIPLY
@@ -69,19 +69,19 @@ func test_recalculating_twice_changes_nothing() -> void:
 
 func test_level_up_spends_orbs_and_raises_one_stat() -> void:
 	var stats: PlayerStats = _player()
-	assert_false(stats.level_up(Stats.Stat.DAMAGE), "no orbs")
+	assert_false(stats.can_level_up(), "no orbs")
 	stats.add_orbs(2)
-	assert_true(stats.level_up(Stats.Stat.DAMAGE))
+	assert_true(stats.level_up(Stats.Stat.DAMAGE, 1))
 	assert_eq(stats.orbs, 0, "cost 2 spent")
 	assert_eq(stats.get_stat(Stats.Stat.DAMAGE), 11.0)
 	assert_eq(stats.get_level(), 2)
 	assert_eq(stats.get_stat_level(Stats.Stat.DAMAGE), 2)
 	assert_eq(stats.get_stat_level(Stats.Stat.LUCK), 1)
-	assert_false(stats.level_up(Stats.Stat.DAMAGE), "5 orbs short of 6")
+	assert_false(stats.can_level_up(), "5 orbs short of 6")
 	stats.add_orbs(100)
-	assert_false(stats.level_up(Stats.Stat.STANCE), "equipment-only stat")
+	assert_false(stats.level_up(Stats.Stat.STANCE, 1), "equipment-only stat")
 	assert_eq(stats.orbs, 100, "refused level-up spends nothing")
-	assert_true(stats.level_up(Stats.Stat.MAX_HEALTH))
+	assert_true(stats.level_up(Stats.Stat.MAX_HEALTH, 1))
 	assert_eq(stats.get_stat(Stats.Stat.MAX_HEALTH), 96.0)
 	assert_eq(stats.health, 96.0, "the bonus also heals")
 
@@ -257,7 +257,7 @@ class FakeUser extends Node:
 
 
 func test_each_potion_changes_its_stat() -> void:
-	_check_potion("potion.tres", Stats.Stat.DAMAGE, 12.5)
+	_check_potion("berserk_potion.tres", Stats.Stat.DAMAGE, 12.5)
 	_check_potion("fortune_teller_potion.tres", Stats.Stat.LUCK, 5.0)
 	_check_potion("turtle_potion.tres", Stats.Stat.DURABILITY, 30.0)
 	_check_potion("vigor_potion.tres", Stats.Stat.MAX_HEALTH, 112.5)
@@ -288,7 +288,7 @@ func test_instant_potions() -> void:
 func test_redrinking_does_not_stack() -> void:
 	var user := FakeUser.new()
 	user.stats = _player()
-	var berserk: PotionData = load(ITEMS_DIR + "potion.tres")
+	var berserk: PotionData = load(ITEMS_DIR + "berserk_potion.tres")
 	berserk.use(user)
 	berserk.use(user)
 	assert_eq(user.stats.get_stat(Stats.Stat.DAMAGE), 12.5, "still × 1.25")
@@ -311,7 +311,7 @@ func test_vigor_heals_and_takes_it_back() -> void:
 
 
 func test_potion_without_stats_is_refused() -> void:
-	var berserk: PotionData = load(ITEMS_DIR + "potion.tres")
+	var berserk: PotionData = load(ITEMS_DIR + "berserk_potion.tres")
 	assert_false(berserk.use(null))
 	var user := FakeUser.new()
 	assert_false(berserk.use(user), "user.stats is null")
@@ -322,7 +322,7 @@ func test_potion_without_stats_is_refused() -> void:
 
 
 func test_potion_data() -> void:
-	for file: String in ["potion.tres", "fortune_teller_potion.tres", "turtle_potion.tres", "vigor_potion.tres",
+	for file: String in ["berserk_potion.tres", "fortune_teller_potion.tres", "turtle_potion.tres", "vigor_potion.tres",
 			"saint_potion.tres", "decayed_potion.tres", "maturation_potion.tres", "mana_potion.tres"]:
 		var potion: PotionData = load(ITEMS_DIR + file)
 		assert_not_null(potion, file)

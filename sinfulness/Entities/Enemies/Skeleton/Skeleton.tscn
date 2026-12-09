@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://skbcp0pbl02s"]
+
+[ext_resource type="PackedScene" uid="uid://gp0k66mebgrm" path="res://Entities/Enemies/Parent/Enemy.tscn" id="1_g0bof"]
+[ext_resource type="Script" uid="uid://b1cy3xxe2mwic" path="res://Entities/StatSystem/Scripts/enemy_stats.gd" id="2_vm6wo"]
+
+[sub_resource type="Resource" id="Resource_g0bof"]
+resource_local_to_scene = true
+script = ExtResource("2_vm6wo")
+orb_reward = 2000
+base_max_health = 30.0
+base_damage = 8.0
+base_durability = 0.0
+
+[node name="Enemy" unique_id=1279872010 instance=ExtResource("1_g0bof")]
+stats = SubResource("Resource_g0bof")
+flees_when_abyssal = true

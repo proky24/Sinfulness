@@ -6,6 +6,7 @@ var end_anim_duration: float = 0.35
 
 func trigger() -> void:
 	player.make_invulnerable(ability_anim)
+	player_stats.add_corruption(corruption_on_use)
 
 	hurt_box_default_pos = player.hurt_box.position
 
@@ -16,6 +17,7 @@ func trigger() -> void:
 	change_hurt_box_pos()
 
 	get_tree().create_timer(end_anim_duration).timeout.connect(_on_timer_timeout)
+	print(player_stats.corruption)
 	pass
 
 func _on_timer_timeout() -> void:

@@ -20,6 +20,7 @@ var abilities_section = null
 var _stats: PlayerStats = null
 var _hp_tween: Tween
 var _mana_tween: Tween
+var _corrupted: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -28,6 +29,8 @@ func _ready() -> void:
 	sections = control.get_children()
 	abilities_section = get_node("Control/VBoxContainer").get_children()
 	displayed_potion.potion_cycled.connect(appear)
+	# GlobalCorruptionManager is a later autoload, so it exists only after this frame's _ready calls.
+	_follow_corruption.call_deferred()
 	pass # Replace with function body.
 
 ## Follows [param stats]: health and mana bars, and appears when the player is damaged.
@@ -101,3 +104,26 @@ func _to_percent(value: float, max_value: float) -> float:
 	if max_value <= 0.0:
 		return 0.0
 	return value / max_value * 100.0
+
+## [param texture] or its "_corrupted" twin, whichever the current corruption tier needs.
+## Textures without a twin come back unchanged.
+func hud_texture(texture: Texture2D) -> Texture2D:
+	var path: String = texture.resource_path.replace("_corrupted.png", ".png")
+	if _corrupted:
+		path = path.replace(".png", "_corrupted.png")
+	return load(path) if ResourceLoader.exists(path) else texture
+
+func _follow_corruption() -> void:
+	GlobalCorruptionManager.tier_changed.connect(func(_old_tier: int, _new_tier: int) -> void: _update_corrupted_sprites())
+	_update_corrupted_sprites()
+
+## From Corrupted on, every HUD sprite except the potion uses its "_corrupted" twin.
+func _update_corrupted_sprites() -> void:
+	_corrupted = GlobalCorruptionManager.tier >= GlobalCorruptionManager.Tier.CORRUPTED
+	for rect: TextureRect in control.find_children("*", "TextureRect"):
+		if rect != displayed_potion and rect.texture != null:
+			rect.texture = hud_texture(rect.texture)
+	for bar: TextureProgressBar in [hp_bar, mana_bar]:
+		bar.texture_under = hud_texture(bar.texture_under)
+		var progress: AtlasTexture = bar.texture_progress
+		progress.atlas = hud_texture(progress.atlas)

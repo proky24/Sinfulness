@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://b8npee4c8r1rr" path="res://Entities/Player/Scripts/player.gd" id="1_5emw0"]
 [ext_resource type="Texture2D" uid="uid://bmlvgt7n45kvi" path="res://Assets/Tiny RPG Character Asset Pack 01 v2.0 -Full 22 Characters/Characters(100x100 split)/Knight/Knight/Knight.png" id="2_5emw0"]
+[ext_resource type="Script" uid="uid://ck2a2wslu2ig" path="res://Entities/Player/Scripts/player_afterimages.gd" id="2_7nwl0"]
+[ext_resource type="Shader" uid="uid://cjj8x073vdric" path="res://Entities/Player/corruption_eyes.gdshader" id="3_k7two"]
 [ext_resource type="Script" uid="uid://j8s7oot3rtny" path="res://Entities/Player/Scripts/state_machine.gd" id="3_oxjk5"]
 [ext_resource type="Script" uid="uid://db0c7qgv7c3kt" path="res://Entities/Player/Scripts/States/state_idle.gd" id="4_yv3ts"]
 [ext_resource type="Script" uid="uid://cxs2vr3jw4fn6" path="res://Entities/Player/Scripts/States/state_walk.gd" id="5_bgrr3"]
+[ext_resource type="Script" uid="uid://08x18ota1skg" path="res://Entities/Player/Scripts/player_eyes.gd" id="5_t6o43"]
 [ext_resource type="Script" uid="uid://brb66bt1m11nx" path="res://Entities/Player/Scripts/States/state_ability.gd" id="5_tepoh"]
 [ext_resource type="Script" uid="uid://b8r1ty2mhxc0p" path="res://Entities/Player/Scripts/States/state_attack.gd" id="6_efe82"]
 [ext_resource type="Script" uid="uid://vxmom123fqjb" path="res://Entities/Player/Scripts/Abilities/Corrupted/first_corrupt.gd" id="6_gbla8"]
@@ -46,6 +49,16 @@
 [ext_resource type="Texture2D" uid="uid://cieq4atb1cobx" path="res://Assets/Potion Anim/Mana Potion.png" id="44_mana1"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3gqd7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0k8yw"]
+shader = ExtResource("3_k7two")
+shader_parameter/intensity = 0.0
+shader_parameter/eye_color = Color(0.3, 0.5, 1, 1)
+shader_parameter/max_brightness = 4.0
+shader_parameter/visor_a = Color(0.0549, 0.1569, 0.2196, 1)
+shader_parameter/visor_b = Color(0.0392, 0.1294, 0.1843, 1)
+shader_parameter/visor_c = Color(0.0275, 0.0863, 0.1216, 1)
+shader_parameter/tolerance = 0.004
 
 [sub_resource type="Animation" id="Animation_vi0tq"]
 resource_name = "E_0"
@@ -1371,15 +1384,6 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.8, 0.51)
 
-[sub_resource type="Gradient" id="Gradient_knby3"]
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_4ixse"]
-gradient = SubResource("Gradient_knby3")
-fill = 1
-fill_from = Vector2(0.51365185, 0.5068259)
-fill_to = Vector2(0.5580205, 0.51365185)
-
 [node name="Player" type="CharacterBody2D" unique_id=2097391364]
 y_sort_enabled = true
 collision_mask = 16
@@ -1391,10 +1395,15 @@ scale = Vector2(0.65, 0.65)
 shape = SubResource("CircleShape2D_3gqd7")
 debug_color = Color(0.95603126, 0, 0.54265445, 0.41960785)
 
+[node name="Afterimages" type="Node2D" parent="." unique_id=2117924373]
+script = ExtResource("2_7nwl0")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=428358886]
+material = SubResource("ShaderMaterial_0k8yw")
 texture = ExtResource("2_5emw0")
 hframes = 11
 vframes = 8
+script = ExtResource("5_t6o43")
 
 [node name="StateMachine" type="Node" parent="." unique_id=1240051841]
 script = ExtResource("3_oxjk5")
@@ -1663,12 +1672,6 @@ debug_color = Color(0.6305959, 0.34636357, 1, 0.41960785)
 energy = 0.3
 texture = SubResource("GradientTexture2D_3gqd7")
 offset = Vector2(0, 12)
-
-[node name="CorruptionEyes" type="PointLight2D" parent="Interactions" unique_id=574326309]
-position = Vector2(0, -4)
-color = Color(0.50980395, 0.50980395, 1, 1)
-energy = 16.0
-texture = SubResource("GradientTexture2D_4ixse")
 
 [node name="PotionsSpriteHolder" type="Node2D" parent="." unique_id=2067394286]
 visible = false

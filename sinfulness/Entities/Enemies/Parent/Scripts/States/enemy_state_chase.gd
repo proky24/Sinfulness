@@ -33,10 +33,13 @@ func enter() -> void:
     pass
 
 func process(delta: float) -> EnemyState:
-    if player_in_range == true:
+    var fleeing: bool = enemy.is_fleeing()
+    if player_in_range == true and not fleeing:
         return attack
 
     var new_dir: Vector2 = enemy.global_position.direction_to(GlobalPlayerManager.player.global_position)
+    if fleeing:
+        new_dir = -new_dir
 
     _direction = _direction.lerp(new_dir, turn_rate)
 
