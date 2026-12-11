@@ -5,8 +5,9 @@ extends MCPToolkitExtension
 ##
 ## Registers [code]sintiles.paint[/code] (MCP tool [code]sintiles_paint[/code]),
 ## [code]sintiles.read[/code] ([code]sintiles_read[/code]),
-## [code]sintiles.terrain[/code] ([code]sintiles_terrain[/code]) and
-## [code]sintiles.add_layer[/code] ([code]sintiles_add_layer[/code]). The tools are
+## [code]sintiles.terrain[/code] ([code]sintiles_terrain[/code]),
+## [code]sintiles.add_layer[/code] ([code]sintiles_add_layer[/code]) and
+## [code]sintiles.shade[/code] ([code]sintiles_shade[/code]). The tools are
 ## eager (no group), so they are listed as soon as a client connects.[br]
 ## [br]
 ## Painting goes through the editor undo history, so every call can be undone with
@@ -16,6 +17,23 @@ extends MCPToolkitExtension
 
 const Untrusted = preload("res://addons/godot_mcp_toolkit/security/untrusted.gd")
 const _READ_CAP: int = 3000
+## Floor tiles visible shade may cover: 2:8, the light cracked variants and 12:14.
+const _SH_PLAIN_FLOOR: Array[Vector2i] = [Vector2i(2, 8), Vector2i(7, 13), Vector2i(8, 13), Vector2i(7, 14), Vector2i(8, 14), Vector2i(12, 14)]
+## Thin pillar tiles (about 8 px wide) per tile scene: the floor around them stays walkable,
+## so the shade treats their cells as floor and runs under them.
+const _SH_THIN: Dictionary = {
+	"FloorWallTile.tscn": [Vector2i(1, 15), Vector2i(1, 16), Vector2i(1, 17), Vector2i(2, 15), Vector2i(2, 16), Vector2i(2, 17),
+		Vector2i(3, 15), Vector2i(3, 16), Vector2i(3, 17), Vector2i(1, 21), Vector2i(1, 22), Vector2i(1, 23), Vector2i(2, 21),
+		Vector2i(2, 22), Vector2i(2, 23), Vector2i(3, 21), Vector2i(3, 22), Vector2i(3, 23)],
+	"DecorativeWallsTile.tscn": [Vector2i(0, 9), Vector2i(1, 9), Vector2i(2, 9), Vector2i(3, 9), Vector2i(0, 10), Vector2i(1, 10),
+		Vector2i(2, 10), Vector2i(3, 10)],
+}
+
+# Layers of the current sintiles.shade call.
+var _sh_floor: TileMapLayer
+var _sh_water: TileMapLayer
+var _sh_faces: Array[TileMapLayer] = []
+var _sh_walls: Array[TileMapLayer] = []
 
 
 ## Registers the three tile commands with the live [param registry].
@@ -108,6 +126,27 @@ func register(registry: MCPToolkitCommandRegistry, server: Node) -> void:
 			"required": ["scene_path"],
 		})
 	registry.add("sintiles.reload_scene", _reload_scene, reload_opts)
+
+	var shade_opts := MCPToolkitExtensionOptions.new(
+		"Compute the wall shade from the scene's own layers and paint it on the FloorShade layer " +
+		"(clear, then one set_cells_terrain_connect with terrain set 0, terrain 0), with undo. " +
+		"Two rows under brick fronts and niches, two columns beside side walls (none on rows " +
+		"where the floor run is 3 tiles or narrower), only on plain floor. dry_run returns the " +
+		"planned cells, counts and an ASCII map without painting.") \
+		.with_timeout_ms(60000) \
+		.with_input_schema({
+			"type": "object",
+			"properties": {
+				"node_path": {"type": "string", "description": "the FloorShade layer"},
+				"floor": {"type": "string", "default": "Floor"},
+				"faces": {"type": "array", "items": {"type": "string"}, "default": ["WallFaces", "WallFacesDecoration"]},
+				"walls": {"type": "array", "items": {"type": "string"}, "default": ["WallTops", "WallFaces", "WallFacesUpper", "WallFacesDecoration"]},
+				"water": {"type": "string", "default": "Water"},
+				"dry_run": {"type": "boolean", "default": false},
+			},
+			"required": ["node_path"],
+		})
+	registry.add("sintiles.shade", _shade, shade_opts)
 
 
 ## Writes the cells described by [param params] into the TileMapLayer at
@@ -353,6 +392,207 @@ func _reload_scene(params: Dictionary) -> Dictionary:
 		return MCPToolkitError.fail("NOT_FOUND", "%s is not open in the editor (open: %s)" % [scene_path, ", ".join(open_scenes)], "Open it with scene_open instead.")
 	EditorInterface.reload_scene_from_path(scene_path)
 	return MCPToolkitSuccess.ok({"reloaded": scene_path})
+
+
+## Plans the wall shade (PRD 8 section 3) from the floor, face, wall and water layers and,
+## unless [code]dry_run[/code], repaints the layer at [code]node_path[/code] with it as one
+## undoable action.
+##
+## Returns counts, the planned cells and an ASCII map ('h' hidden shade cell under a wall,
+## 'S' visible shade, '#' wall, '.' plain floor, ',' other floor, '~' water); after painting
+## also the cells the terrain solver put outside the plan or left empty.
+func _shade(params: Dictionary) -> Dictionary:
+	var layer_or_error: Variant = _get_layer(params)
+	if layer_or_error is Dictionary:
+		return layer_or_error
+	var shade: TileMapLayer = layer_or_error
+	var floor_or_error: Variant = _get_layer({"node_path": params.get("floor", "Floor")})
+	if floor_or_error is Dictionary:
+		return floor_or_error
+	var water_or_error: Variant = _get_layer({"node_path": params.get("water", "Water")})
+	if water_or_error is Dictionary:
+		return water_or_error
+	var faces_or_error: Variant = _get_layers(params.get("faces", ["WallFaces", "WallFacesDecoration"]))
+	if faces_or_error is Dictionary:
+		return faces_or_error
+	var walls_or_error: Variant = _get_layers(params.get("walls", ["WallTops", "WallFaces", "WallFacesUpper", "WallFacesDecoration"]))
+	if walls_or_error is Dictionary:
+		return walls_or_error
+	_sh_floor = floor_or_error
+	_sh_water = water_or_error
+	_sh_faces = faces_or_error
+	_sh_walls = walls_or_error
+
+	# Cell -> "h" (hidden under a wall) or "v" (visible plain floor).
+	var plan: Dictionary = {}
+	var north: int = 0
+	var niches: int = 0
+	var sides: int = 0
+	for c: Vector2i in _sh_floor.get_used_cells():
+		if not _sh_plain(c) or _sh_niche(c):
+			continue
+		var up: Vector2i = c + Vector2i.UP
+		# Rules 1 and 2: the cell under the bottom brick row, or the room cell below a niche.
+		if _sh_face(up) or _sh_niche(up):
+			if _sh_face(up):
+				north += 1
+				plan[up] = "h"
+			else:
+				niches += 1
+				if _sh_plain(up):
+					plan[up] = "v"
+			plan[c] = "v"
+			if _sh_plain(c + Vector2i.DOWN):
+				plan[c + Vector2i.DOWN] = "v"
+		# Rule 3: side walls, skipped where the floor run is a corridor (3 wide or less).
+		if _sh_run_width(c) <= 3:
+			continue
+		for dir: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT]:
+			if not _sh_wall(c + dir):
+				continue
+			sides += 1
+			plan[c + dir] = "h"
+			plan[c] = "v"
+			if _sh_plain(c - dir):
+				plan[c - dir] = "v"
+
+	var cells: Array[Vector2i] = []
+	var cell_list: Array = []
+	var hidden: int = 0
+	for c: Vector2i in plan:
+		cells.append(c)
+		cell_list.append([c.x, c.y])
+		if plan[c] == "h":
+			hidden += 1
+	var result: Dictionary = {
+		"layer": str(shade.name),
+		"dry_run": bool(params.get("dry_run", false)),
+		"planned": cells.size(),
+		"hidden": hidden,
+		"visible": cells.size() - hidden,
+		"north_cells": north,
+		"niche_cells": niches,
+		"side_cells": sides,
+		"cells": cell_list,
+		"map": _sh_map(plan),
+	}
+	if result["dry_run"]:
+		return MCPToolkitSuccess.ok(result)
+
+	# Snapshot the old layer and every cell the terrain solver may touch, for undo.
+	var before: Dictionary = {}
+	for c: Vector2i in shade.get_used_cells():
+		before[c] = [shade.get_cell_source_id(c), shade.get_cell_atlas_coords(c), shade.get_cell_alternative_tile(c)]
+	for c: Vector2i in cells:
+		for dy: int in range(-1, 2):
+			for dx: int in range(-1, 2):
+				var n: Vector2i = c + Vector2i(dx, dy)
+				if not before.has(n):
+					before[n] = [shade.get_cell_source_id(n), shade.get_cell_atlas_coords(n), shade.get_cell_alternative_tile(n)]
+	shade.clear()
+	shade.set_cells_terrain_connect(cells, 0, 0)
+
+	var undo_redo: EditorUndoRedoManager = EditorInterface.get_editor_undo_redo()
+	undo_redo.create_action("MCP shade on %s" % shade.name, UndoRedo.MERGE_DISABLE, shade)
+	for c: Vector2i in before:
+		var old: Array = before[c]
+		undo_redo.add_do_method(shade, "set_cell", c, shade.get_cell_source_id(c), shade.get_cell_atlas_coords(c), shade.get_cell_alternative_tile(c))
+		undo_redo.add_undo_method(shade, "set_cell", c, old[0], old[1], old[2])
+	undo_redo.commit_action(false)
+
+	var outside: Array = []
+	for c: Vector2i in shade.get_used_cells():
+		if not plan.has(c):
+			outside.append([c.x, c.y])
+	var empty: Array = []
+	for c: Vector2i in cells:
+		if shade.get_cell_source_id(c) == -1:
+			empty.append([c.x, c.y])
+	result["painted"] = shade.get_used_cells().size()
+	result["outside_plan"] = outside
+	result["left_empty"] = empty
+	return MCPToolkitSuccess.ok(result)
+
+
+
+## True if a layer has a tile at [param c] that is not a thin pillar (see _SH_THIN).
+func _sh_any(layers: Array[TileMapLayer], c: Vector2i) -> bool:
+	for layer: TileMapLayer in layers:
+		if layer.get_cell_source_id(c) == -1:
+			continue
+		var thin: Array = _SH_THIN.get(layer.scene_file_path.get_file(), [])
+		if not thin.has(layer.get_cell_atlas_coords(c)):
+			return true
+	return false
+
+
+func _sh_face(c: Vector2i) -> bool:
+	return _sh_any(_sh_faces, c)
+
+
+func _sh_wall(c: Vector2i) -> bool:
+	return _sh_any(_sh_walls, c)
+
+
+## Walkable floor: a Floor tile with no wall tile and no water on it.
+func _sh_open(c: Vector2i) -> bool:
+	return _sh_floor.get_cell_source_id(c) != -1 and not _sh_wall(c) and _sh_water.get_cell_source_id(c) == -1
+
+
+## Rule 5: the only floor tiles visible shade may cover.
+func _sh_plain(c: Vector2i) -> bool:
+	return _sh_open(c) and _SH_PLAIN_FLOOR.has(_sh_floor.get_cell_atlas_coords(c))
+
+
+## A niche recess floor cell: brick front above, walls left and right, room floor below.
+func _sh_niche(c: Vector2i) -> bool:
+	return _sh_open(c) and _sh_face(c + Vector2i.UP) and _sh_wall(c + Vector2i.LEFT) \
+		and _sh_wall(c + Vector2i.RIGHT) and _sh_open(c + Vector2i.DOWN)
+
+
+## Width of the walkable horizontal run through [param c].
+func _sh_run_width(c: Vector2i) -> int:
+	var width: int = 1
+	for dir: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT]:
+		var n: Vector2i = c + dir
+		while _sh_open(n):
+			width += 1
+			n += dir
+	return width
+
+
+func _sh_map(plan: Dictionary) -> Dictionary:
+	var area: Rect2i = _sh_floor.get_used_rect()
+	var rows: Array[String] = []
+	for y: int in range(area.position.y, area.end.y):
+		var row: String = ""
+		for x: int in range(area.position.x, area.end.x):
+			var c := Vector2i(x, y)
+			if plan.has(c):
+				row += "h" if plan[c] == "h" else "S"
+			elif _sh_wall(c):
+				row += "#"
+			elif _sh_plain(c):
+				row += "."
+			elif _sh_open(c):
+				row += ","
+			elif _sh_water.get_cell_source_id(c) != -1:
+				row += "~"
+			else:
+				row += " "
+		rows.append(row)
+	return {"origin": {"x": area.position.x, "y": area.position.y}, "rows": rows}
+
+
+## Returns the TileMapLayers named by [param paths], or a failure envelope.
+func _get_layers(paths: Variant) -> Variant:
+	var layers: Array[TileMapLayer] = []
+	for path: Variant in (paths if paths is Array else [paths]):
+		var layer_or_error: Variant = _get_layer({"node_path": str(path)})
+		if layer_or_error is Dictionary:
+			return layer_or_error
+		layers.append(layer_or_error)
+	return layers
 
 
 ## Returns the TileMapLayer named by [code]node_path[/code] in the edited scene, or a

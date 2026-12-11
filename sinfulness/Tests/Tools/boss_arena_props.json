@@ -1,0 +1,214 @@
+{
+	"textures_dir": "res://Entities/GeneralNodes/Props/Textures",
+	"groups": [
+		{
+			"name": "Arena_Props",
+			"props": [
+				{ "variant": "crate_tall_dark", "x": 121, "y": 314 },
+				{ "variant": "barrel_dark", "x": 121, "y": 322 },
+				{ "variant": "vase_blue_large", "x": 119, "y": 377 },
+				{ "variant": "barrel_light", "x": 519, "y": 314 },
+				{ "variant": "crate_medium_light", "x": 520, "y": 321 },
+				{ "variant": "cluster_vases_2_small", "x": 521, "y": 376 },
+				{ "variant": "crate_medium_dark", "x": 230, "y": 183 },
+				{ "variant": "vase_brown_small", "x": 413, "y": 183 },
+				{ "variant": "barrel_light", "x": 199, "y": 200 },
+				{ "variant": "crate_small_dark", "x": 443, "y": 199 },
+				{ "variant": "crate_small_dark", "x": 199, "y": 542 },
+				{ "variant": "vase_brown_small", "x": 207, "y": 542 },
+				{ "variant": "cluster_crates_2", "x": 434, "y": 542 },
+				{ "variant": "barrel_dark", "x": 234, "y": 558 },
+				{ "variant": "crate_small_light", "x": 408, "y": 558 },
+				{ "variant": "vase_blue_medium", "x": 262, "y": 574 },
+				{ "variant": "vase_brown_large", "x": 376, "y": 574 }
+			]
+		},
+		{
+			"name": "Shields",
+			"props": [
+				{ "variant": "shield_a", "x": 264, "y": 161, "solid": false, "lift": 18 },
+				{ "variant": "shield_b", "x": 376, "y": 161, "solid": false, "lift": 18 }
+			]
+		}
+	],
+	"chests": [],
+	"torches": [
+		[295, 135],
+		[344, 135],
+		[240, 151],
+		[400, 151],
+		[208, 167],
+		[432, 167]
+	],
+	"enemies": [],
+	"check": {
+		"rooms": {
+			"Arena": [
+				[
+					7,
+					10,
+					32,
+					35
+				]
+			]
+		},
+		"targets": {
+			"Arena": [10, 18]
+		},
+		"keep": [
+			[
+				"fight centre",
+				17,
+				14,
+				22,
+				14
+			],
+			[
+				"fight centre",
+				15,
+				15,
+				24,
+				15
+			],
+			[
+				"fight centre",
+				14,
+				16,
+				25,
+				16
+			],
+			[
+				"fight centre",
+				13,
+				17,
+				26,
+				17
+			],
+			[
+				"fight centre",
+				12,
+				18,
+				27,
+				18
+			],
+			[
+				"fight centre",
+				12,
+				19,
+				27,
+				19
+			],
+			[
+				"fight centre",
+				11,
+				20,
+				28,
+				20
+			],
+			[
+				"fight centre",
+				11,
+				21,
+				28,
+				21
+			],
+			[
+				"fight centre",
+				11,
+				22,
+				28,
+				22
+			],
+			[
+				"fight centre",
+				11,
+				23,
+				28,
+				23
+			],
+			[
+				"fight centre",
+				11,
+				24,
+				28,
+				24
+			],
+			[
+				"fight centre",
+				11,
+				25,
+				28,
+				25
+			],
+			[
+				"fight centre",
+				12,
+				26,
+				27,
+				26
+			],
+			[
+				"fight centre",
+				12,
+				27,
+				27,
+				27
+			],
+			[
+				"fight centre",
+				13,
+				28,
+				26,
+				28
+			],
+			[
+				"fight centre",
+				14,
+				29,
+				25,
+				29
+			],
+			[
+				"fight centre",
+				15,
+				30,
+				24,
+				30
+			],
+			[
+				"fight centre",
+				17,
+				31,
+				22,
+				31
+			],
+			[
+				"arch",
+				18,
+				10,
+				21,
+				11
+			],
+			[
+				"corridor entry",
+				18,
+				34,
+				22,
+				35
+			]
+		],
+		"blocked": [],
+		"start": [328, 648],
+		"labels": {
+			"Arena": [7, 37]
+		},
+		"total": [10, 22],
+		"shields": [2, 2],
+		"gold": [
+			0,
+			0,
+			0,
+			0
+		]
+	}
+}

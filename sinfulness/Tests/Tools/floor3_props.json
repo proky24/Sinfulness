@@ -1,0 +1,334 @@
+{
+	"textures_dir": "res://Entities/GeneralNodes/Props/Textures",
+	"groups": [
+		{
+			"name": "R1_Props",
+			"props": [
+				{ "variant": "crate_tall_dark", "x": 105, "y": 600 },
+				{ "variant": "vase_blue_large", "x": 119, "y": 599 },
+				{ "variant": "cluster_vases_2_small", "x": 251, "y": 599 },
+				{ "variant": "barrel_dark", "x": 105, "y": 718 },
+				{ "variant": "crate_medium_dark", "x": 119, "y": 718 },
+				{ "variant": "cluster_crates_2", "x": 226, "y": 718 }
+			]
+		},
+		{
+			"name": "R2_Props",
+			"props": [
+				{ "variant": "crate_tall_light", "x": 73, "y": 200 },
+				{ "variant": "vase_brown_small", "x": 84, "y": 199 },
+				{ "variant": "cluster_barrel_crate", "x": 283, "y": 201 },
+				{ "variant": "barrel_light", "x": 301, "y": 200 },
+				{ "variant": "cluster_crates_3", "x": 78, "y": 510 },
+				{ "variant": "crate_medium_light", "x": 97, "y": 510 },
+				{ "variant": "vase_blue_medium", "x": 107, "y": 510 },
+				{ "variant": "barrel_dark", "x": 233, "y": 510 },
+				{ "variant": "cluster_vases_3", "x": 249, "y": 510 },
+				{ "variant": "crate_tall_dark", "x": 286, "y": 510 },
+				{ "variant": "cluster_crates_stack", "x": 302, "y": 510 },
+				{ "variant": "vase_brown_large", "x": 393, "y": 510 },
+				{ "variant": "crate_small_dark", "x": 382, "y": 510 },
+				{ "variant": "barrel_light", "x": 73, "y": 256 },
+				{ "variant": "crate_small_light", "x": 70, "y": 293 },
+				{ "variant": "crate_tall_light", "x": 390, "y": 380 },
+				{ "variant": "vase_blue_large", "x": 393, "y": 342 }
+			]
+		},
+		{
+			"name": "R3_Props",
+			"props": [
+				{ "variant": "crate_medium_dark", "x": 600, "y": 167 },
+				{ "variant": "vase_blue_small", "x": 609, "y": 167 },
+				{ "variant": "cluster_barrel_crate_vase", "x": 718, "y": 169 },
+				{ "variant": "crate_tall_dark", "x": 838, "y": 168 },
+				{ "variant": "barrel_dark", "x": 823, "y": 168 },
+				{ "variant": "cluster_crates_2", "x": 572, "y": 430 },
+				{ "variant": "crate_small_light", "x": 588, "y": 430 },
+				{ "variant": "cluster_vases_2_small", "x": 623, "y": 430 },
+				{ "variant": "barrel_light", "x": 839, "y": 430 },
+				{ "variant": "cluster_crate_barrel_vases", "x": 817, "y": 430 },
+				{ "variant": "crate_medium_light", "x": 840, "y": 300 }
+			]
+		},
+		{
+			"name": "R4_Props",
+			"props": [
+				{ "variant": "vase_blue_small", "x": 788, "y": 519 },
+				{ "variant": "crate_small_dark", "x": 841, "y": 519 },
+				{ "variant": "cluster_crates_3", "x": 750, "y": 702 },
+				{ "variant": "barrel_dark", "x": 770, "y": 702 },
+				{ "variant": "crate_tall_light", "x": 805, "y": 702 },
+				{ "variant": "cluster_barrel_crate", "x": 948, "y": 702 },
+				{ "variant": "vase_brown_large", "x": 933, "y": 702 },
+				{ "variant": "crate_medium_dark", "x": 921, "y": 702 },
+				{ "variant": "barrel_light", "x": 951, "y": 672 },
+				{ "variant": "gold_pile_triple", "x": 870, "y": 640, "flat": true }
+			]
+		},
+		{
+			"name": "R5_Props",
+			"props": [
+				{ "variant": "crate_small_light", "x": 521, "y": 359 },
+				{ "variant": "vase_brown_small", "x": 452, "y": 510 },
+				{ "variant": "barrel_dark", "x": 519, "y": 510 },
+				{ "variant": "crate_medium_light", "x": 520, "y": 430 },
+				{ "variant": "gold_pile_double", "x": 500, "y": 470, "flat": true },
+				{ "variant": "gold_pile_small", "x": 505, "y": 440, "flat": true }
+			]
+		},
+		{
+			"name": "R6_Props",
+			"props": [
+				{ "variant": "crate_tall_dark", "x": 105, "y": 72 },
+				{ "variant": "cluster_vases_2_small", "x": 119, "y": 71 },
+				{ "variant": "barrel_light", "x": 201, "y": 126 },
+				{ "variant": "crate_small_dark", "x": 213, "y": 126 },
+				{ "variant": "gold_pile_medium", "x": 250, "y": 104, "flat": true },
+				{ "variant": "gold_pile_small", "x": 232, "y": 108, "flat": true }
+			]
+		},
+		{
+			"name": "Shields",
+			"props": [
+				{ "variant": "shield_a", "x": 104, "y": 193, "solid": false, "lift": 18 },
+				{ "variant": "shield_b", "x": 696, "y": 161, "solid": false, "lift": 18 },
+				{ "variant": "shield_a", "x": 776, "y": 161, "solid": false, "lift": 18 },
+				{ "variant": "shield_b", "x": 808, "y": 513, "solid": false, "lift": 18 },
+				{ "variant": "shield_a", "x": 120, "y": 593, "solid": false, "lift": 18 },
+				{ "variant": "shield_b", "x": 264, "y": 65, "solid": false, "lift": 18 }
+			]
+		}
+	],
+	"chests": [
+		{ "room": "R5", "x": 478, "y": 510, "item": "chanterelle_mushroom" },
+		{ "room": "R6", "x": 293, "y": 71, "item": "bare_mushroom" }
+	],
+	"torches": [
+		[135, 167],
+		[184, 167],
+		[167, 567],
+		[216, 567],
+		[727, 487],
+		[776, 487],
+		[312, 167],
+		[600, 135],
+		[728, 135],
+		[808, 135],
+		[840, 487],
+		[920, 487],
+		[232, 39],
+		[392, 615],
+		[584, 615]
+	],
+	"enemies": [
+		{ "type": "Skeleton", "x": 180, "y": 300 },
+		{ "type": "Skeleton", "x": 300, "y": 400 },
+		{ "type": "Skeleton", "x": 250, "y": 460 },
+		{ "type": "Skeleton", "x": 650, "y": 250 },
+		{ "type": "Skeleton", "x": 760, "y": 330 },
+		{ "type": "Bat", "x": 600, "y": 180 },
+		{ "type": "ArmoredSkeleton", "x": 800, "y": 600 },
+		{ "type": "Skeleton", "x": 880, "y": 660 },
+		{ "type": "Skeleton", "x": 480, "y": 420 },
+		{ "type": "Skeleton", "x": 220, "y": 92 }
+	],
+	"check": {
+		"rooms": {
+			"R1": [
+				[
+					6,
+					37,
+					17,
+					44
+				]
+			],
+			"R2": [
+				[
+					4,
+					12,
+					24,
+					31
+				]
+			],
+			"R3": [
+				[
+					35,
+					10,
+					59,
+					26
+				]
+			],
+			"R4": [
+				[
+					44,
+					32,
+					59,
+					43
+				]
+			],
+			"R5": [
+				[
+					28,
+					22,
+					32,
+					31
+				]
+			],
+			"R6": [
+				[
+					6,
+					4,
+					18,
+					7
+				]
+			]
+		},
+		"targets": {
+			"R1": [5, 8],
+			"R2": [16, 22],
+			"R3": [10, 14],
+			"R4": [8, 12],
+			"R5": [3, 5],
+			"R6": [3, 5]
+		},
+		"keep": [
+			[
+				"door R6-R2",
+				8,
+				12,
+				11,
+				13
+			],
+			[
+				"door R6-R2",
+				8,
+				6,
+				11,
+				7
+			],
+			[
+				"door R2-R1",
+				10,
+				30,
+				13,
+				31
+			],
+			[
+				"door R2-R1",
+				10,
+				37,
+				13,
+				38
+			],
+			[
+				"door R3-R4",
+				45,
+				25,
+				48,
+				26
+			],
+			[
+				"door R3-R4",
+				45,
+				32,
+				48,
+				33
+			],
+			[
+				"gate",
+				13,
+				12,
+				16,
+				12
+			],
+			[
+				"entry R2 east (R3)",
+				23,
+				12,
+				24,
+				15
+			],
+			[
+				"entry R2 east (R5)",
+				23,
+				25,
+				24,
+				29
+			],
+			[
+				"entry R3 west",
+				35,
+				11,
+				36,
+				15
+			],
+			[
+				"entry R5 west",
+				28,
+				25,
+				29,
+				29
+			],
+			[
+				"entry R1 east",
+				16,
+				39,
+				17,
+				43
+			],
+			[
+				"entry R4 west",
+				44,
+				39,
+				45,
+				43
+			],
+			[
+				"R4 platform",
+				53,
+				32,
+				59,
+				37
+			],
+			[
+				"R4 stairs",
+				55,
+				38,
+				58,
+				39
+			],
+			[
+				"start",
+				8,
+				40,
+				10,
+				42
+			]
+		],
+		"blocked": [
+			[
+				54,
+				33,
+				56,
+				35
+			]
+		],
+		"start": [152, 664],
+		"labels": {
+			"R1": [6, 45],
+			"R2": [4, 32],
+			"R3": [35, 27],
+			"R4": [44, 44],
+			"R5": [28, 32],
+			"R6": [6, 8]
+		},
+		"total": [55, 85],
+		"shields": [5, 7],
+		"gold": [
+			4,
+			8,
+			2,
+			3
+		]
+	}
+}
