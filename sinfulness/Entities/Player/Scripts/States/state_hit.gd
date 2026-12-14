@@ -40,9 +40,7 @@ func enter() -> void:
 	camera.trigger_shake(player_camera_shake)
 
 	audio.pitch_scale = randf_range(0.7, 1.1)
-
-	var rnd = randi_range(0, hit_sfx.size() - 1)
-	audio.stream = hit_sfx[rnd]
+	audio.stream = hit_sfx.pick_random()
 	audio.play()
 	player.update_animation("hit")
 	pass

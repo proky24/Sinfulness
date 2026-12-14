@@ -5,10 +5,11 @@ var travel_distance: Vector2 = Vector2(10, -20)
 func start(_damage: float, _pos: Vector2, _crit: bool = false) -> void:
     if _damage == 1000000.0:
         $Label.text = "Stunned"
+        $Label.set("theme_override_colors/font_color", Color(230, 230, 0))
     else:
         $Label.text = str(int(_damage))
-    if _crit == true:
-        $Label.set("theme_override_colors/font_color", Color(1, 0, 0))
+        if _crit == true:
+            $Label.set("theme_override_colors/font_color", Color(1, 0, 0))
     global_position = _pos
 
     travel_distance.x *= randf_range(0.5, 1.5)

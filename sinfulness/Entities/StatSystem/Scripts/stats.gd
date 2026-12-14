@@ -195,14 +195,10 @@ func _reduce_by(amount: float, resistance: float) -> float:
 
 func _set_stance(value: float) -> void:
 	var max_stance: float = (get_stat(Stat.MAX_HEALTH) + get_stat(Stat.DURABILITY)) * 0.2 
-	print(max_stance)
-
 	stance += clampf(value, 0.0, max_stance)
-	print(stance)
 	if stance >= max_stance and not _stance_depleted:
 		_stance_depleted = true
 		stance_depleted.emit()
-		print("stance depleted")
 
 func _set_health(value: float) -> void:
 	var max_health: float = get_stat(Stat.MAX_HEALTH)

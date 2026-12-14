@@ -80,7 +80,7 @@ func _disable_attacking(_a: String) -> void:
 
 func _on_player_in_range() -> void:
 	player_in_range = true
-	if state_machine.curr_state is EnemyStateStun or enemy.is_fleeing():
+	if state_machine.curr_state is EnemyStateStun or state_machine.curr_state is EnemyStateHit or enemy.is_fleeing():
 		return
 	state_machine.change_state(self)
 	GlobalPlayerManager.player.hit.attacker = enemy

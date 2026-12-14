@@ -78,7 +78,7 @@ func update_animation(state : String) -> void:
 	animation_player.play(state)
 	pass
 
-## Hits during the stun or after death are ignored and leave hit.applied false (no mana).
+## Hits during the hit reaction or after death are ignored and leave hit.applied false (no mana).
 func _take_damage(hit: HitData) -> void:
 	if invulnerable == true or stats.is_dead():
 		return

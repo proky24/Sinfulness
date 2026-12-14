@@ -56,7 +56,7 @@ func process(delta: float) -> EnemyState:
 
 func _on_player_entered() -> void:
     can_see_player = true
-    if state_machine.curr_state is EnemyStateStun:
+    if state_machine.curr_state is EnemyStateStun or state_machine.curr_state is EnemyStateHit:
         return
     state_machine.change_state(self)
     pass
