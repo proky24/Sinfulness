@@ -31,13 +31,19 @@
 [ext_resource type="Texture2D" uid="uid://cwc13shjjfxot" path="res://Assets/Purrified Abilities Anim/Cleanse/Holy VFX 02.png" id="16_becua"]
 [ext_resource type="Script" uid="uid://bavqlr5xyjsyr" path="res://Entities/Player/Scripts/States/state_stun.gd" id="16_c5u7s"]
 [ext_resource type="Texture2D" uid="uid://c0vmtvmtd8wv" path="res://Assets/Corrupted Abiilities Anim/Taste your own Hate/Dark VFX 12 (48x48).png" id="16_vi7k6"]
-[ext_resource type="AudioStream" uid="uid://c45y2jhaa82h3" path="res://Assets/Weapon SFX Pack/WAV/IMPACTS/Metal/Impact_Clash_Light_08.wav" id="17_kcvdc"]
 [ext_resource type="Texture2D" uid="uid://dmb0y4tx5gaxi" path="res://Assets/Purrified Abilities Anim/Gods Soldier/Holy VFX 03(64x80).png" id="18_dep70"]
 [ext_resource type="Script" uid="uid://7gtqblbktadv" path="res://Entities/Player/Scripts/States/state_destroy.gd" id="18_ow4hj"]
 [ext_resource type="Texture2D" uid="uid://qqiqxug0lrxd" path="res://Assets/Corrupted Abiilities Anim/Meet the End/Dark VFX10 (48x48).png" id="18_r50l2"]
+[ext_resource type="AudioStream" uid="uid://cg8kl3dxuv5io" path="res://Assets/Weapon SFX Pack/WAV/IMPACTS/Dull/Impact_Dull_01.wav" id="20_5sx84"]
+[ext_resource type="AudioStream" uid="uid://bd3x7bciflefy" path="res://Assets/Weapon SFX Pack/WAV/IMPACTS/Dull/Impact_Dull_08.wav" id="21_5vx0i"]
+[ext_resource type="Script" uid="uid://cq1rvfyywr4j0" path="res://Entities/Player/Scripts/States/state_hit.gd" id="21_t6o43"]
+[ext_resource type="AudioStream" uid="uid://cof67kup8w3uu" path="res://Assets/Weapon SFX Pack/WAV/IMPACTS/Dull/Impact_Dull_05.wav" id="22_7ohpq"]
 [ext_resource type="Script" uid="uid://lv2s08u3vadg" path="res://Entities/Player/interactionshost.gd" id="22_l2mqv"]
 [ext_resource type="PackedScene" uid="uid://b62k27aai08u6" path="res://Entities/GeneralNodes/Hurtbox/HurtBox.tscn" id="22_l80rc"]
+[ext_resource type="AudioStream" uid="uid://bnodxgapss85h" path="res://Assets/Weapon SFX Pack/WAV/IMPACTS/Metal/Impact_Clash_Light_01.wav" id="24_dhq18"]
 [ext_resource type="PackedScene" uid="uid://cbt7ioopjnm1u" path="res://Entities/GeneralNodes/Hitbox/HitBox.tscn" id="24_mgqku"]
+[ext_resource type="AudioStream" uid="uid://cgyc0rmbebnkn" path="res://Assets/Weapon SFX Pack/WAV/IMPACTS/Metal/Impact_Clash_Light_04.wav" id="25_5tuc7"]
+[ext_resource type="AudioStream" uid="uid://d2vc3ffv0vjlu" path="res://Assets/Weapon SFX Pack/WAV/IMPACTS/Metal/Impact_Clash_Light_09.wav" id="26_gyjw2"]
 [ext_resource type="PackedScene" uid="uid://dybkefk56u45u" path="res://Assets/Purrified Abilities Anim/sunrise_ability.tscn" id="33_vi0tq"]
 [ext_resource type="Texture2D" uid="uid://c7nti65r0dvjh" path="res://Assets/Potion Anim/Berserk Potion.png" id="37_a3245"]
 [ext_resource type="Texture2D" uid="uid://cu5q00lalg1a0" path="res://Assets/Potion Anim/Decay Potion Sheet.png" id="38_knby3"]
@@ -740,6 +746,22 @@ tracks/1/keys = {
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_mgqku"]
+resource_name = "hit"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [66, 67, 68, 69]
+}
+
 [sub_resource type="Animation" id="Animation_yv3ts"]
 resource_name = "idle"
 loop_mode = 1
@@ -756,9 +778,9 @@ tracks/0/keys = {
 "values": [0, 1, 2, 3, 4, 5]
 }
 
-[sub_resource type="Animation" id="Animation_mgqku"]
+[sub_resource type="Animation" id="Animation_0k8yw"]
 resource_name = "stun"
-length = 0.3
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -766,10 +788,10 @@ tracks/0/path = NodePath("Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.2, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": [66, 67, 68, 69]
+"values": [67, 67, 69]
 }
 
 [sub_resource type="Animation" id="Animation_5emw0"]
@@ -822,8 +844,9 @@ _data = {
 &"attack_3": SubResource("Animation_175y7"),
 &"block": SubResource("Animation_36do4"),
 &"destroy": SubResource("Animation_p4d7x"),
+&"hit": SubResource("Animation_mgqku"),
 &"idle": SubResource("Animation_yv3ts"),
-&"stun": SubResource("Animation_mgqku"),
+&"stun": SubResource("Animation_0k8yw"),
 &"walk": SubResource("Animation_5emw0")
 }
 
@@ -1571,7 +1594,11 @@ one_shot = true
 
 [node name="Stun" type="Node" parent="StateMachine" unique_id=1698330943]
 script = ExtResource("16_c5u7s")
-hit_sfx = ExtResource("17_kcvdc")
+hit_sfx = Array[AudioStream]([ExtResource("20_5sx84"), ExtResource("21_5vx0i"), ExtResource("22_7ohpq")])
+
+[node name="Hit" type="Node" parent="StateMachine" unique_id=922255658]
+script = ExtResource("21_t6o43")
+hit_sfx = Array[AudioStream]([ExtResource("24_dhq18"), ExtResource("25_5tuc7"), ExtResource("26_gyjw2")])
 
 [node name="Destroy" type="Node" parent="StateMachine" unique_id=686023475]
 script = ExtResource("18_ow4hj")

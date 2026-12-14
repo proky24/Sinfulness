@@ -3,7 +3,10 @@ class_name DamageText extends Node2D
 var travel_distance: Vector2 = Vector2(10, -20)
 
 func start(_damage: float, _pos: Vector2, _crit: bool = false) -> void:
-    $Label.text = str(int(_damage))
+    if _damage == 1000000.0:
+        $Label.text = "Stunned"
+    else:
+        $Label.text = str(int(_damage))
     if _crit == true:
         $Label.set("theme_override_colors/font_color", Color(1, 0, 0))
     global_position = _pos

@@ -8,10 +8,11 @@ var corruption: float = 0.0
 var source_position: Vector2 = Vector2.ZERO
 ## Set to true by the receiver when damage was actually taken.
 var applied: bool = false
+var stance_applied: float = 0.0
 
-
-func _init(_amount: float = 0.0, _is_crit: bool = false, _corruption: float = 0.0, _source_position: Vector2 = Vector2.ZERO) -> void:
+func _init(_amount: float = 0.0, _is_crit: bool = false, _corruption: float = 0.0, _source_position: Vector2 = Vector2.ZERO, _stance_applied: float = 0.0) -> void:
 	amount = _amount
 	is_crit = _is_crit
 	corruption = _corruption
 	source_position = _source_position
+	stance_applied = _stance_applied

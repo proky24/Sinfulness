@@ -10,6 +10,7 @@ signal health_changed(health: float, max_health: float)
 signal health_depleted
 signal damaged(amount: float, is_crit: bool)
 signal stats_changed
+signal stance_depleted
 
 enum Stat {
 	MAX_HEALTH,
@@ -36,18 +37,23 @@ enum Stat {
 @export var durability_scale: float = 100.0
 @export_range(0.0, 1.0) var crit_chance: float = 0.0
 @export var crit_multiplier: float = 1.5
+@export var stance_applied: float = 5.0
+ 
 
 var health: float = 0.0
+var stance: float = 0.0
 
 var _buffs: Array[StatBuff] = []
 var _values: Dictionary[Stat, float] = {}
 var _depleted: bool = false
+var _stance_depleted: bool = false
 
 
 ## Computes every stat and fills health. Call once on the runtime copy.
 func setup() -> void:
 	recalculate()
 	_depleted = false
+	_stance_depleted = false
 	_set_health(get_stat(Stat.MAX_HEALTH))
 
 
@@ -105,7 +111,7 @@ func create_hit(multiplier: float, source_position: Vector2) -> HitData:
 	var amount: float = get_stat(Stat.DAMAGE) * multiplier
 	if is_crit:
 		amount *= crit_multiplier
-	return HitData.new(amount, is_crit, _get_hit_corruption(), source_position)
+	return HitData.new(amount, is_crit, _get_hit_corruption(), source_position, stance_applied)
 
 
 ## Applies [param hit] reduced by durability. Returns the damage taken and sets hit.applied.
@@ -116,6 +122,7 @@ func take_damage(hit: HitData) -> float:
 	hit.applied = true
 	damaged.emit(taken, hit.is_crit)
 	_set_health(health - taken)
+	_set_stance(hit.stance_applied)
 	return taken
 
 
@@ -141,6 +148,10 @@ func get_crit_chance() -> float:
 func get_stat_bonus(_stat: Stat, _points: int) -> float:
 	return 0.0
 
+func reset_stance() -> void:
+	stance = 0.0
+	_stance_depleted = false
+	pass
 
 # -- Virtual -------------------------------------------------------------------
 
@@ -182,6 +193,16 @@ func _reduce_by(amount: float, resistance: float) -> float:
 		return amount
 	return amount * durability_scale / (durability_scale + maxf(resistance, 0.0))
 
+func _set_stance(value: float) -> void:
+	var max_stance: float = (get_stat(Stat.MAX_HEALTH) + get_stat(Stat.DURABILITY)) * 0.2 
+	print(max_stance)
+
+	stance += clampf(value, 0.0, max_stance)
+	print(stance)
+	if stance >= max_stance and not _stance_depleted:
+		_stance_depleted = true
+		stance_depleted.emit()
+		print("stance depleted")
 
 func _set_health(value: float) -> void:
 	var max_health: float = get_stat(Stat.MAX_HEALTH)

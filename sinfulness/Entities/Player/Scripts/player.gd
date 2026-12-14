@@ -18,6 +18,7 @@ var stats: PlayerStats:
 @onready var hurt_box: HurtBox = $Interactions/HurtBox
 @onready var camera: Camera2D = $Camera2D
 @onready var abilities_holder: Node2D = %AbilitiesSpriteHolder
+@onready var hit: StateHit = $"StateMachine/Hit"
 @onready var stun: StateStun = $"StateMachine/Stun"
 signal dir_changed( new_dir: Vector2 )
 

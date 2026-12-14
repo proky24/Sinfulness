@@ -2,53 +2,64 @@
 
 [ext_resource type="Script" uid="uid://mka63puyx8nr" path="res://GUI/PauseMenu/Inventory/Scripts/inventory_data.gd" id="1_inventory"]
 [ext_resource type="Script" uid="uid://cxt74l36h260n" path="res://GUI/PauseMenu/Inventory/Scripts/slot_data.gd" id="2_slot"]
-[ext_resource type="Resource" uid="uid://bfw1ypwou6w2s" path="res://GUI/PauseMenu/Inventory/Items/Potions/berserk_potion.tres" id="3_berserk"]
-[ext_resource type="Resource" uid="uid://cqhsh6cyut7ho" path="res://GUI/PauseMenu/Inventory/Items/Potions/decayed_potion.tres" id="4_ow7tv"]
-[ext_resource type="Resource" uid="uid://bqtifov34rhah" path="res://GUI/PauseMenu/Inventory/Items/Potions/fortune_teller_potion.tres" id="5_ojfly"]
-[ext_resource type="Resource" uid="uid://r0webysp5tmw" path="res://GUI/PauseMenu/Inventory/Items/Potions/turtle_potion.tres" id="6_v23j5"]
-[ext_resource type="Resource" uid="uid://bb8nl57rpbept" path="res://GUI/PauseMenu/Inventory/Items/Potions/vigor_potion.tres" id="7_rheqi"]
 [ext_resource type="Resource" path="res://GUI/PauseMenu/Inventory/Items/Lore/torn_scroll.tres" id="7_scroll"]
-[ext_resource type="Resource" uid="uid://di4lvmpq7wfq1" path="res://GUI/PauseMenu/Inventory/Items/Potions/saint_potion.tres" id="8_fvb52"]
 [ext_resource type="Resource" path="res://GUI/PauseMenu/Inventory/Items/Key/rusty_key.tres" id="8_key"]
-[ext_resource type="Resource" uid="uid://e7oqxexga7sv" path="res://GUI/PauseMenu/Inventory/Items/Potions/mana_potion.tres" id="9_elcqd"]
 [ext_resource type="Resource" path="res://GUI/PauseMenu/Inventory/Items/Armor/sainted_helmet.tres" id="9_helmet"]
-[ext_resource type="Resource" uid="uid://b0hbw6fhcv3oj" path="res://GUI/PauseMenu/Inventory/Items/Armor/decayed_chestplate.tres" id="10_chestplate"]
-[ext_resource type="Resource" uid="uid://h5f7aqk5f4h3" path="res://GUI/PauseMenu/Inventory/Items/Armor/sainted_gauntlets.tres" id="11_gauntlets"]
-[ext_resource type="Resource" uid="uid://cja2kb3vbgigy" path="res://GUI/PauseMenu/Inventory/Items/Armor/decayed_boots.tres" id="12_boots"]
+
+[sub_resource type="Resource" id="Resource_yvqmt"]
+metadata/__load_path__ = "res://GUI/PauseMenu/Inventory/Items/potion.tres"
 
 [sub_resource type="Resource" id="Resource_www52"]
 script = ExtResource("2_slot")
-item_data = ExtResource("3_berserk")
+item_data = SubResource("Resource_yvqmt")
 quantity = 3
+
+[sub_resource type="Resource" id="Resource_ryyca"]
+metadata/__load_path__ = "res://GUI/PauseMenu/Inventory/Items/decayed_potion.tres"
 
 [sub_resource type="Resource" id="Resource_kx4pq"]
 script = ExtResource("2_slot")
-item_data = ExtResource("4_ow7tv")
+item_data = SubResource("Resource_ryyca")
 quantity = 5
+
+[sub_resource type="Resource" id="Resource_y4llu"]
+metadata/__load_path__ = "res://GUI/PauseMenu/Inventory/Items/fortune_teller_potion.tres"
 
 [sub_resource type="Resource" id="Resource_5ceqc"]
 script = ExtResource("2_slot")
-item_data = ExtResource("5_ojfly")
+item_data = SubResource("Resource_y4llu")
 quantity = 1
+
+[sub_resource type="Resource" id="Resource_7nwuy"]
+metadata/__load_path__ = "res://GUI/PauseMenu/Inventory/Items/turtle_potion.tres"
 
 [sub_resource type="Resource" id="Resource_2ri86"]
 script = ExtResource("2_slot")
-item_data = ExtResource("6_v23j5")
+item_data = SubResource("Resource_7nwuy")
 quantity = 1
+
+[sub_resource type="Resource" id="Resource_pylgx"]
+metadata/__load_path__ = "res://GUI/PauseMenu/Inventory/Items/vigor_potion.tres"
 
 [sub_resource type="Resource" id="Resource_mqeu1"]
 script = ExtResource("2_slot")
-item_data = ExtResource("7_rheqi")
+item_data = SubResource("Resource_pylgx")
 quantity = 1
+
+[sub_resource type="Resource" id="Resource_d2ojt"]
+metadata/__load_path__ = "res://GUI/PauseMenu/Inventory/Items/saint_potion.tres"
 
 [sub_resource type="Resource" id="Resource_e1fxo"]
 script = ExtResource("2_slot")
-item_data = ExtResource("8_fvb52")
+item_data = SubResource("Resource_d2ojt")
 quantity = 1
+
+[sub_resource type="Resource" id="Resource_ropkc"]
+metadata/__load_path__ = "res://GUI/PauseMenu/Inventory/Items/mana_potion.tres"
 
 [sub_resource type="Resource" id="Resource_7f0dc"]
 script = ExtResource("2_slot")
-item_data = ExtResource("9_elcqd")
+item_data = SubResource("Resource_ropkc")
 quantity = 1
 
 [sub_resource type="Resource" id="Resource_155ka"]
@@ -66,19 +77,28 @@ script = ExtResource("2_slot")
 item_data = ExtResource("9_helmet")
 quantity = 1
 
+[sub_resource type="Resource" id="Resource_jgjmd"]
+metadata/__load_path__ = "res://GUI/PauseMenu/Inventory/Items/decayed_chestplate.tres"
+
 [sub_resource type="Resource" id="Resource_qdvtm"]
 script = ExtResource("2_slot")
-item_data = ExtResource("10_chestplate")
+item_data = SubResource("Resource_jgjmd")
 quantity = 1
+
+[sub_resource type="Resource" id="Resource_ow7tv"]
+metadata/__load_path__ = "res://GUI/PauseMenu/Inventory/Items/sainted_gauntlets.tres"
 
 [sub_resource type="Resource" id="Resource_1i3di"]
 script = ExtResource("2_slot")
-item_data = ExtResource("11_gauntlets")
+item_data = SubResource("Resource_ow7tv")
 quantity = 1
+
+[sub_resource type="Resource" id="Resource_ag50y"]
+metadata/__load_path__ = "res://GUI/PauseMenu/Inventory/Items/decayed_boots.tres"
 
 [sub_resource type="Resource" id="Resource_7pmtq"]
 script = ExtResource("2_slot")
-item_data = ExtResource("12_boots")
+item_data = SubResource("Resource_ag50y")
 quantity = 1
 
 [resource]

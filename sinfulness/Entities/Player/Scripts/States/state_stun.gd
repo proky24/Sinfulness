@@ -8,7 +8,7 @@ class_name StateStun extends State
 @export var decelerate_speed: float = 10.0
 
 @export_group("SFX")
-@export var hit_sfx: AudioStream
+@export var hit_sfx: Array[AudioStream]
 
 var _direction: Vector2 
 var animation_finished: bool = false
@@ -21,7 +21,7 @@ var above_player: Vector2 = Vector2(0, -36)
 var attacker: Enemy
 
 func init() -> void:
-	player.hit_box.Damaged.connect(_on_player_damaged)
+	GlobalPlayerManager.player_stats.stance_depleted.connect(_on_stance_depleted)
 	player.animation_player.animation_finished.connect(_on_animation_finished)
 	pass
 
@@ -31,7 +31,6 @@ func enter() -> void:
 	player_camera_shake = attacker.stun.global_player_camera_shake
 
 	animation_finished = false
-	player.make_invulnerable(stun_duration)
 
 	_direction = player.global_position.direction_to(attacker.global_position)
 	player.cardinal_dir = _direction
@@ -39,14 +38,20 @@ func enter() -> void:
 
 	camera.trigger_shake(player_camera_shake)
 
-	audio.pitch_scale = randf_range(0.9, 1.1)
-	audio.stream = hit_sfx
+	audio.pitch_scale = randf_range(0.7, 1.1)
+
+	var rnd = randi_range(0, hit_sfx.size() - 1)
+	audio.stream = hit_sfx[rnd]
 	audio.play()
 	player.update_animation("stun")
 	pass
 
 func _on_animation_finished(_anim_name: StringName) -> void:
 	animation_finished = true
+	pass
+
+func exit() -> void:
+	GlobalPlayerManager.player_stats.reset_stance()
 	pass
 
 func process(_delta: float) -> State:
@@ -56,9 +61,10 @@ func process(_delta: float) -> State:
 		return idle
 	return null
 
-func _on_player_damaged(_hit: HitData) -> void:
+func _on_stance_depleted() -> void:
 	if player.stats.is_dead() or state_machine.curr_state == StateAbility:
 		return
-	damage_suffered = _hit.amount
+	damage_suffered = 1000000.0
 	state_machine.change_state(self)
+	print("stunned")
 	pass

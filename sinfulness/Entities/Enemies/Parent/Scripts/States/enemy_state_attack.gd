@@ -83,6 +83,7 @@ func _on_player_in_range() -> void:
 	if state_machine.curr_state is EnemyStateStun or enemy.is_fleeing():
 		return
 	state_machine.change_state(self)
+	GlobalPlayerManager.player.hit.attacker = enemy
 	GlobalPlayerManager.player.stun.attacker = enemy
 	pass
 
