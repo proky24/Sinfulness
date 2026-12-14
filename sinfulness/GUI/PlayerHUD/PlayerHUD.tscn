@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://p148byg1y31o" path="res://GUI/PlayerHUD/abilities_display.gd" id="13_sltv2"]
 [ext_resource type="Texture2D" uid="uid://c8mwxisnib330" path="res://Assets/UI pack/Individual files/1x/AbilityIcons/Sunrise_icon.png" id="14_sltv2"]
 [ext_resource type="Texture2D" uid="uid://bs6u57b8l3nju" path="res://Assets/UI pack/Individual files/1x/AbilityIcons/GodsSoldier_icon.png" id="15_ludp0"]
+[ext_resource type="FontFile" uid="uid://bnt0xff6cuafc" path="res://Assets/UI pack/Fonts/FantasyRPGtitle (size 11).ttf" id="17_ludp0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vbnnc"]
 atlas = ExtResource("2_vma1f")
@@ -25,6 +26,80 @@ region = Rect2(0, 5, 48, 38)
 atlas = ExtResource("4_wmevh")
 region = Rect2(0, 5, 48, 38)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ludp0"]
+bg_color = Color(0, 0, 0, 0.9607843)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p40ih"]
+bg_color = Color(0.6784314, 0.18431373, 0.27058825, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="Animation" id="Animation_ludp0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 260)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_p40ih"]
+resource_name = "hide"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 260)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_42wcr"]
+_data = {
+&"RESET": SubResource("Animation_ludp0"),
+&"hide": SubResource("Animation_p40ih")
+}
+
 [node name="PlayerHud" type="CanvasLayer" unique_id=253674237]
 scale = Vector2(1.2, 1.2)
 transform = Transform2D(1.2, 0, 0, 1.2, 0, 0)
@@ -32,9 +107,10 @@ script = ExtResource("1_vbnnc")
 
 [node name="Control" type="Control" parent="." unique_id=940313962]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_right = 0.83500004
+anchor_bottom = 0.83300006
+offset_right = -0.23339844
+offset_bottom = 0.1199646
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -45,6 +121,7 @@ offset_left = 32.0
 offset_top = 16.0
 offset_right = 80.0
 offset_bottom = 64.0
+value = 50.0
 fill_mode = 3
 texture_under = ExtResource("1_xitr1")
 texture_progress = SubResource("AtlasTexture_vbnnc")
@@ -129,10 +206,10 @@ text = "1"
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 48.0
-offset_top = -100.0
-offset_right = 96.0
-offset_bottom = -84.0
+offset_left = 12.5
+offset_top = -102.0
+offset_right = 60.5
+offset_bottom = -86.0
 grow_vertical = 0
 texture = ExtResource("11_j8c5h")
 script = ExtResource("12_kee4l")
@@ -162,10 +239,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 150.0
-offset_top = 80.0
-offset_right = 198.0
-offset_bottom = 96.0
+offset_left = 202.91669
+offset_top = 108.33334
+offset_right = 250.91669
+offset_bottom = 124.33334
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 0
@@ -182,6 +259,56 @@ texture = ExtResource("14_sltv2")
 [node name="X" type="TextureRect" parent="Control/VBoxContainer" unique_id=1491947251]
 layout_mode = 2
 texture = ExtResource("15_ludp0")
+
+[node name="Control" type="Control" parent="Control" unique_id=1077224165]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ProgressBar" type="ProgressBar" parent="Control/Control" unique_id=1662960447]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 69.167
+offset_top = 20.0
+offset_right = -70.83298
+offset_bottom = 35.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_ludp0")
+theme_override_styles/fill = SubResource("StyleBoxFlat_p40ih")
+value = 50.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="Control/Control" unique_id=614554552]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -6.6666765
+offset_bottom = 16.333324
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("10_3duxl")
+theme_override_colors/font_color = Color(0.5019608, 0.12941177, 0.101960786, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("17_ludp0")
+theme_override_font_sizes/font_size = 12
+text = "Boss Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BossHPAnimationPlayer" type="AnimationPlayer" parent="Control/Control" unique_id=1153905913]
+libraries/ = SubResource("AnimationLibrary_42wcr")
 
 [node name="Timer" type="Timer" parent="." unique_id=1422412083]
 one_shot = true
