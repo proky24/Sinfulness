@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://dw54b4722546h"]
 
-[ext_resource type="Script" uid="uid://bjj3uai6sjuce" path="res://Floors/00_Global/level.gd" id="1_level"]
+[ext_resource type="Script" uid="uid://bjj3uai6sjuce" path="res://Floors/00_Global/LevelManager/level.gd" id="1_level"]
 [ext_resource type="PackedScene" uid="uid://f3lrpt0y6v4f" path="res://Floors/PlayerSpawn/PlayerSpawn.tscn" id="2_spawn"]
 [ext_resource type="PackedScene" uid="uid://b75lt7anhvwdi" path="res://Floors/TilesSetsNodes/WaterTile.tscn" id="2_u5xmj"]
 [ext_resource type="PackedScene" uid="uid://bp0l14mf66hpg" path="res://Floors/TilesSetsNodes/FloorWallTile.tscn" id="3_6dh10"]

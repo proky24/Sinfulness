@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://cim4ru4msnvox"]
 
-[ext_resource type="Script" uid="uid://bjj3uai6sjuce" path="res://Floors/00_Global/level.gd" id="1_8prfk"]
+[ext_resource type="Script" uid="uid://bjj3uai6sjuce" path="res://Floors/00_Global/LevelManager/level.gd" id="1_8prfk"]
 [ext_resource type="PackedScene" uid="uid://b75lt7anhvwdi" path="res://Floors/TilesSetsNodes/WaterTile.tscn" id="2_water"]
 [ext_resource type="PackedScene" uid="uid://bp0l14mf66hpg" path="res://Floors/TilesSetsNodes/FloorWallTile.tscn" id="3_floorwall"]
 [ext_resource type="PackedScene" uid="uid://cwyk1jdhu4fy6" path="res://Floors/TilesSetsNodes/DecorativeFloorTile.tscn" id="4_decofloor"]
@@ -50,6 +50,7 @@
 [ext_resource type="PackedScene" uid="uid://bi1ethxgsj4e2" path="res://GUI/PauseMenu/Inventory/Items/Item_Pick_up/ItemPickup.tscn" id="47_8cxbs"]
 [ext_resource type="Resource" uid="uid://s18uwmuc2nrl" path="res://GUI/PauseMenu/Inventory/Items/Materials/chanterelle_mushroom.tres" id="48_tfmec"]
 [ext_resource type="Resource" uid="uid://bh5aapfcoe52m" path="res://GUI/PauseMenu/Inventory/Items/Materials/bare_mushroom.tres" id="50_yfacj"]
+[ext_resource type="PackedScene" uid="uid://dngegw6jksagi" path="res://Entities/GeneralNodes/LevelTransition/LevelTransition.tscn" id="51_yfacj"]
 
 [sub_resource type="Environment" id="Environment_3gqd7"]
 background_mode = 3
@@ -86,7 +87,7 @@ base_max_health = 30.0
 base_damage = 8.0
 base_durability = 0.0
 
-[sub_resource type="Resource" id="Resource_26h4k"]
+[sub_resource type="Resource" id="Resource_cn2q2"]
 resource_local_to_scene = true
 script = ExtResource("42_7imuu")
 orb_reward = 2000
@@ -142,7 +143,7 @@ base_max_health = 30.0
 base_damage = 8.0
 base_durability = 0.0
 
-[sub_resource type="Resource" id="Resource_cn2q2"]
+[sub_resource type="Resource" id="Resource_uroup"]
 resource_local_to_scene = true
 script = ExtResource("42_7imuu")
 orb_reward = 50
@@ -811,7 +812,7 @@ stats = SubResource("Resource_kne1l")
 
 [node name="Enemy5" parent="." unique_id=1890153277 instance=ExtResource("46_26h4k")]
 position = Vector2(435, 124)
-stats = SubResource("Resource_26h4k")
+stats = SubResource("Resource_cn2q2")
 
 [node name="Enemy6" parent="." unique_id=393526462 instance=ExtResource("46_26h4k")]
 position = Vector2(824, 150)
@@ -839,7 +840,7 @@ stats = SubResource("Resource_par4r")
 
 [node name="Enemy4" parent="." unique_id=1216792454 instance=ExtResource("46_8cxbs")]
 position = Vector2(410, 416)
-stats = SubResource("Resource_cn2q2")
+stats = SubResource("Resource_uroup")
 
 [node name="ItemPickup" parent="." unique_id=571728565 instance=ExtResource("47_8cxbs")]
 position = Vector2(552, 430)
@@ -855,3 +856,8 @@ item_data = ExtResource("48_tfmec")
 position = Vector2(604, 430)
 scale = Vector2(0.5, 0.5)
 item_data = ExtResource("50_yfacj")
+
+[node name="LevelTransition" parent="." unique_id=1576301493 instance=ExtResource("51_yfacj")]
+position = Vector2(592, 288)
+size = 1
+target_floor = "uid://0hvctryvxbu"

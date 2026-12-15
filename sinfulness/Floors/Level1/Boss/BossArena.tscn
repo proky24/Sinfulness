@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://b31uo6hvyicrg"]
 
-[ext_resource type="Script" uid="uid://bjj3uai6sjuce" path="res://Floors/00_Global/level.gd" id="1_level"]
+[ext_resource type="Script" uid="uid://bjj3uai6sjuce" path="res://Floors/00_Global/LevelManager/level.gd" id="1_level"]
 [ext_resource type="PackedScene" uid="uid://b75lt7anhvwdi" path="res://Floors/TilesSetsNodes/WaterTile.tscn" id="2_7wqlh"]
 [ext_resource type="PackedScene" uid="uid://f3lrpt0y6v4f" path="res://Floors/PlayerSpawn/PlayerSpawn.tscn" id="2_spawn"]
 [ext_resource type="PackedScene" uid="uid://bp0l14mf66hpg" path="res://Floors/TilesSetsNodes/FloorWallTile.tscn" id="3_784gn"]
@@ -22,7 +22,7 @@
 [ext_resource type="Texture2D" path="res://Entities/GeneralNodes/Props/Textures/vase_brown_large.tres" id="19_can2f"]
 [ext_resource type="Texture2D" path="res://Entities/GeneralNodes/Props/Textures/shield_a.tres" id="20_1chqf"]
 [ext_resource type="Texture2D" path="res://Entities/GeneralNodes/Props/Textures/shield_b.tres" id="21_ixyl7"]
-[ext_resource type="PackedScene" path="res://Entities/GeneralNodes/Props/Torches/Torch.tscn" id="ob_1"]
+[ext_resource type="PackedScene" uid="uid://cnymahc1u2rfk" path="res://Entities/GeneralNodes/Props/Torches/Torch.tscn" id="ob_1"]
 [ext_resource type="PackedScene" uid="uid://b5nolq06816qc" path="res://Entities/Enemies/GreatswordSkeleton/GreatSwordSkeleton.tscn" id="boss_1"]
 
 [sub_resource type="Environment" id="Environment_3gqd7"]

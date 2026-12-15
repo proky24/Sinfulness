@@ -11,7 +11,7 @@ signal corruption_maxed
 enum Tier { BLESSED, TAINTED, CORRUPTED, ABYSSAL }
 
 const BUFF_SOURCE: StringName = &"corruption"
-const DARKNESS_SCENE: PackedScene = preload("res://Floors/00_Global/CorruptionDarkness.tscn")
+const DARKNESS_SCENE: PackedScene = preload("res://Floors/00_Global/CorruptionShader/CorruptionDarkness.tscn")
 
 ## A tier starts when the ratio is above its threshold.
 @export var tainted_threshold: float = 0.25

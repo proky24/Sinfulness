@@ -52,10 +52,14 @@ func appear() -> void:
 	var tween = create_tween()
 	for s in sections.size():
 		for c in sections[s].get_children():
+			if not c is CanvasItem:
+				continue
 			tween.parallel().tween_property(c, "modulate:a", 1.0, 0.1)
 	tween.tween_callback(func():
 		for s in sections.size():
 			for c in sections[s].get_children():
+				if not c is CanvasItem:
+					continue
 				c.visible = true
 	)
 
@@ -63,10 +67,14 @@ func dissapear() -> void:
 	var tween = create_tween()
 	for s in sections.size():
 		for c in sections[s].get_children():
+			if not c is CanvasItem:
+				continue
 			tween.parallel().tween_property(c, "modulate:a", 0.0, 0.5)
 	tween.tween_callback(func():
 		for s in sections.size():
 			for c in sections[s].get_children():
+				if not c is CanvasItem:
+					continue
 				c.visible = false
 	)
 	pass
@@ -74,6 +82,8 @@ func dissapear() -> void:
 func hide_instant() -> void:
 	for s in sections.size():
 		for c in sections[s].get_children():
+			if not c is CanvasItem:
+				continue
 			c.visible = false
 
 ## Starts (or restarts) the hide timer.

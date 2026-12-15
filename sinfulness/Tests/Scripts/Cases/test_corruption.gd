@@ -2,7 +2,7 @@ extends TestCase
 ## Corruption: GlobalCorruptionManager tiers, hysteresis, corruption_maxed, display_ratio and the
 ## death at max corruption. Each test uses its own manager (not in the tree) bound to fresh stats.
 
-const Manager: GDScript = preload("res://Floors/00_Global/global_corruption_manager.gd")
+const Manager: GDScript = preload("res://Floors/00_Global/CorruptionShader/global_corruption_manager.gd")
 
 
 func test_tiers_start_above_their_thresholds() -> void:
@@ -156,7 +156,7 @@ func test_corruption_death_removes_the_buffs() -> void:
 
 
 func test_darkness_starts_at_half_and_peaks_at_max() -> void:
-	var darkness: CanvasLayer = load("res://Floors/00_Global/CorruptionDarkness.tscn").instantiate()
+	var darkness: CanvasLayer = load("res://Floors/00_Global/CorruptionShader/CorruptionDarkness.tscn").instantiate()
 	assert_eq(darkness.get_intensity(0.0), 0.0)
 	assert_eq(darkness.get_intensity(0.5), 0.0, "nothing up to 0.50")
 	assert_eq(darkness.get_intensity(0.75), darkness.max_darkness / 2.0, "halfway")

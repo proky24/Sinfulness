@@ -7,6 +7,8 @@ size = Vector2(32, 32)
 
 [node name="LevelTransition" type="Node2D" unique_id=1576301493]
 script = ExtResource("1_2hqxi")
+size = 2
+target_level = ""
 
 [node name="Area2D" type="Area2D" parent="." unique_id=823001634]
 position = Vector2(16, -16)

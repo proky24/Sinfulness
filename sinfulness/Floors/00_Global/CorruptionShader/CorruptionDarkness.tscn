@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cowsbf5twwxck"]
 
-[ext_resource type="Script" uid="uid://c6ov5b6pat7fx" path="res://Floors/00_Global/corruption_darkness.gd" id="1_mfae8"]
-[ext_resource type="Shader" uid="uid://cnnq6vu4m5oxr" path="res://Floors/00_Global/corruption_darkness.gdshader" id="2_sexfv"]
+[ext_resource type="Script" uid="uid://c6ov5b6pat7fx" path="res://Floors/00_Global/CorruptionShader/corruption_darkness.gd" id="1_mfae8"]
+[ext_resource type="Shader" uid="uid://cnnq6vu4m5oxr" path="res://Floors/00_Global/CorruptionShader/corruption_darkness.gdshader" id="2_sexfv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kkuhl"]
 shader = ExtResource("2_sexfv")

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cckgmsv2267ss"]
+
+[ext_resource type="PackedScene" uid="uid://cim4ru4msnvox" path="res://Floors/Level1/Floor1/Floor1.tscn" id="1_floor1"]
+[ext_resource type="PackedScene" uid="uid://0hvctryvxbu" path="res://Floors/Level1/Floor2.tscn" id="2_floor2"]
+[ext_resource type="PackedScene" uid="uid://dw54b4722546h" path="res://Floors/Level1/Floor3.tscn" id="3_floor3"]
+[ext_resource type="PackedScene" uid="uid://b31uo6hvyicrg" path="res://Floors/Level1/Boss/BossArena.tscn" id="4_boss"]
+
+[node name="Level1_Overview" type="Node2D" unique_id=1925980469]
+
+[node name="Floor1" parent="." unique_id=496425691 instance=ExtResource("1_floor1")]
+
+[node name="Floor2" parent="." unique_id=1055393358 instance=ExtResource("2_floor2")]
+position = Vector2(2, -766)
+
+[node name="Floor3" parent="." unique_id=1324421390 instance=ExtResource("3_floor3")]
+position = Vector2(1022, -766)
+
+[node name="BossArena" parent="." unique_id=1379022520 instance=ExtResource("4_boss")]
+position = Vector2(1024, -3)
