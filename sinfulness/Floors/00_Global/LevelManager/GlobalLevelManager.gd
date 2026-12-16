@@ -1,5 +1,9 @@
 extends Node
 
+signal load_floor_finished
+signal load_floor_started
+signal load_floor_ready
+
 var curr_tilemap_bounds: Array[Vector2]
 signal tilemap_bounds_changed( bounds: Array[Vector2] )
 
