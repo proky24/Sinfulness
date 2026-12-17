@@ -685,3 +685,5 @@ stats = SubResource("Resource_y1efr")
 
 [node name="LevelTransition" parent="." unique_id=1576301493 instance=ExtResource("46_2fqmx")]
 position = Vector2(137, 406)
+location = 2
+target_floor = "uid://cim4ru4msnvox"

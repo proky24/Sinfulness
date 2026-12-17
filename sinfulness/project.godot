@@ -45,6 +45,7 @@ enabled=PackedStringArray("res://addons/godot_mcp_toolkit/plugin.cfg")
 [global_group]
 
 Enemy=""
+Player=""
 
 [input]
 
