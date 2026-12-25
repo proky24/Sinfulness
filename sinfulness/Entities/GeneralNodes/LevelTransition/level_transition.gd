@@ -32,7 +32,6 @@ func apply_area_settings() -> void:
 
 func get_offset(player: Node2D) -> Vector2:
 	var offset: Vector2 = Vector2.ZERO
-	var player_pos: Vector2 = player.global_position
 	
 	if location == SIDE.TOP:
 		offset.y = 32
@@ -40,8 +39,17 @@ func get_offset(player: Node2D) -> Vector2:
 		offset.y = -32
 	return offset
 
+func get_transition_dir() -> String:
+	match location:
+		SIDE.TOP:
+			return "up"
+		SIDE.BOTTOM:
+			return "down"
+	return ""
+
 func _on_body_entered(_n: Node2D) -> void:
-	GlobalLevelManager.transition_floor.call_deferred(target_floor, target_area_name, get_offset(_n))
+	GlobalLevelManager.transition_floor.call_deferred(target_floor, target_area_name, get_offset(_n), get_transition_dir())
+	area_2d.set_deferred("monitoring", false)
 	pass
 
 func _on_new_floor_ready(target_name: String, offset: Vector2) -> void:
@@ -51,4 +59,10 @@ func _on_new_floor_ready(target_name: String, offset: Vector2) -> void:
 	pass
 
 func _on_load_floor_finished() -> void:
+	area_2d.monitoring = false
+	
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	
+	area_2d.monitoring = true
 	pass

@@ -17,7 +17,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-GlobalLevelManager="*uid://ctf2alot040me"
+GlobalLevelManager="*uid://dfh7lpxoibc40"
 PlayerHud="*uid://brdv1a17vqhig"
 GlobalPlayerManager="*uid://c86bsdnyueakf"
 PauseMenu="*uid://s07dllea4cju"
