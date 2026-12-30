@@ -14,7 +14,7 @@ func change_tilemap_bounds(bounds: Array[Vector2]) -> void:
 	tilemap_bounds_changed.emit(bounds)
 	pass 
 
-func transition_floor(floor: String, target_area: String, player_offset: Vector2, dir: String) -> void:
+func transition_floor(floor: String, dir: String) -> void:
 	
 	fade.visible = true
 	
@@ -29,7 +29,7 @@ func transition_floor(floor: String, target_area: String, player_offset: Vector2
 	
 	get_tree().change_scene_to_file(floor)
 	await get_tree().scene_changed
-	new_floor_ready.emit(target_area, player_offset)
+	#new_floor_ready.emit(target_area, player_offset)
 	
 	await fade_screen(Vector2.ZERO, -fade_pos)
 	load_floor_finished.emit()
