@@ -22,8 +22,10 @@
 [ext_resource type="Texture2D" path="res://Entities/GeneralNodes/Props/Textures/vase_brown_large.tres" id="19_can2f"]
 [ext_resource type="Texture2D" path="res://Entities/GeneralNodes/Props/Textures/shield_a.tres" id="20_1chqf"]
 [ext_resource type="Texture2D" path="res://Entities/GeneralNodes/Props/Textures/shield_b.tres" id="21_ixyl7"]
-[ext_resource type="PackedScene" uid="uid://cnymahc1u2rfk" path="res://Entities/GeneralNodes/Props/Torches/Torch.tscn" id="ob_1"]
+[ext_resource type="Script" uid="uid://b1cy3xxe2mwic" path="res://Entities/StatSystem/Scripts/enemy_stats.gd" id="25_hrp1i"]
+[ext_resource type="PackedScene" uid="uid://c4qn30jpf64w3" path="res://Floors/Level1/Boss/BossOrchestrator.tscn" id="26_obomq"]
 [ext_resource type="PackedScene" uid="uid://b5nolq06816qc" path="res://Entities/Enemies/GreatswordSkeleton/GreatSwordSkeleton.tscn" id="boss_1"]
+[ext_resource type="PackedScene" uid="uid://cnymahc1u2rfk" path="res://Entities/GeneralNodes/Props/Torches/Torch.tscn" id="ob_1"]
 
 [sub_resource type="Environment" id="Environment_3gqd7"]
 background_mode = 3
@@ -43,6 +45,16 @@ angle_max = 45.00001
 spread = 80.0
 gravity = Vector3(0, 35, 0)
 color = Color(0.20871013, 0.20871016, 0.20871013, 1)
+
+[sub_resource type="Resource" id="Resource_jc0cw"]
+resource_local_to_scene = true
+script = ExtResource("25_hrp1i")
+orb_reward = 100
+base_max_health = 120.0
+base_damage = 25.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3gqd7"]
+size = Vector2(427, 256)
 
 [node name="BossArena" type="Node2D" unique_id=381323010 node_paths=PackedStringArray("bounds_layer")]
 y_sort_enabled = true
@@ -205,38 +217,51 @@ solid = false
 lift = 18
 amount = 0
 
-[node name="PlayerSpawn" parent="." unique_id=1512600750 instance=ExtResource("2_spawn")]
-position = Vector2(328, 648)
-
-[node name="Torches" type="Node2D" parent="Props"]
+[node name="Torches" type="Node2D" parent="Props" unique_id=2138753778]
 y_sort_enabled = true
 
-[node name="Torch1" parent="Props/Torches" instance=ExtResource("ob_1")]
+[node name="Torch1" parent="Props/Torches" unique_id=916539372 instance=ExtResource("ob_1")]
 z_index = 1
 position = Vector2(295, 135)
 
-[node name="Torch2" parent="Props/Torches" instance=ExtResource("ob_1")]
+[node name="Torch2" parent="Props/Torches" unique_id=1106931298 instance=ExtResource("ob_1")]
 z_index = 1
 position = Vector2(344, 135)
 
-[node name="Torch3" parent="Props/Torches" instance=ExtResource("ob_1")]
+[node name="Torch3" parent="Props/Torches" unique_id=211168528 instance=ExtResource("ob_1")]
 z_index = 1
 position = Vector2(240, 151)
 
-[node name="Torch4" parent="Props/Torches" instance=ExtResource("ob_1")]
+[node name="Torch4" parent="Props/Torches" unique_id=1375244243 instance=ExtResource("ob_1")]
 z_index = 1
 position = Vector2(400, 151)
 
-[node name="Torch5" parent="Props/Torches" instance=ExtResource("ob_1")]
+[node name="Torch5" parent="Props/Torches" unique_id=1599040732 instance=ExtResource("ob_1")]
 z_index = 1
 position = Vector2(208, 167)
 
-[node name="Torch6" parent="Props/Torches" instance=ExtResource("ob_1")]
+[node name="Torch6" parent="Props/Torches" unique_id=1620617941 instance=ExtResource("ob_1")]
 z_index = 1
 position = Vector2(432, 167)
 
-[node name="BossSpawn" type="Marker2D" parent="."]
+[node name="PlayerSpawn" parent="." unique_id=1512600750 instance=ExtResource("2_spawn")]
+position = Vector2(328, 648)
+
+[node name="BossSpawn" type="Marker2D" parent="." unique_id=636666134]
 position = Vector2(320, 368)
 
-[node name="BossPlaceholder" parent="." instance=ExtResource("boss_1")]
+[node name="BossOrchestrator" parent="." unique_id=862141871 node_paths=PackedStringArray("boss") instance=ExtResource("26_obomq")]
+boss = NodePath("BossPlaceholder")
+
+[node name="BossPlaceholder" parent="BossOrchestrator" unique_id=264706129 instance=ExtResource("boss_1")]
 position = Vector2(320, 368)
+stats = SubResource("Resource_jc0cw")
+
+[node name="Area2D" type="Area2D" parent="BossOrchestrator" unique_id=21468902]
+position = Vector2(319, 369)
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossOrchestrator/Area2D" unique_id=1437613136]
+position = Vector2(-1.5, 25)
+shape = SubResource("RectangleShape2D_3gqd7")

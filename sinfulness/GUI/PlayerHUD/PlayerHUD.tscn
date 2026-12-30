@@ -324,6 +324,7 @@ grow_horizontal = 2
 grow_vertical = 0
 
 [node name="ProgressBar" type="ProgressBar" parent="Control/Control" unique_id=1662960447]
+visible = false
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -341,6 +342,7 @@ value = 50.0
 show_percentage = false
 
 [node name="Label" type="Label" parent="Control/Control" unique_id=614554552]
+visible = false
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
