@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bndfptv0my73n"
+path="res://.godot/imported/4. Cursed Citadel .mp3-0600efca43197c83f2275c785bf506b1.mp3str"
+
+[deps]
+
+source_file="res://Assets/Boss Music/4. Cursed Citadel .mp3"
+dest_files=["res://.godot/imported/4. Cursed Citadel .mp3-0600efca43197c83f2275c785bf506b1.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

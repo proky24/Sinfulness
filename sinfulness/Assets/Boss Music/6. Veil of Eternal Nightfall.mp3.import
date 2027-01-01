@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://nl8or3euclev"
+path="res://.godot/imported/6. Veil of Eternal Nightfall.mp3-77a07ee1c6754faa9d598bfd7968d37c.mp3str"
+
+[deps]
+
+source_file="res://Assets/Boss Music/6. Veil of Eternal Nightfall.mp3"
+dest_files=["res://.godot/imported/6. Veil of Eternal Nightfall.mp3-77a07ee1c6754faa9d598bfd7968d37c.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

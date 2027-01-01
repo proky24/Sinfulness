@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://diurjyc7j3mss"]
+
+[ext_resource type="Script" uid="uid://bdj5ebmdlgljm" path="res://Floors/00_Global/AudioManager/audio_manager.gd" id="1_xlb2d"]
+
+[node name="AudioManager" type="AudioStreamPlayer2D" unique_id=535716308]
+volume_db = -5.0
+script = ExtResource("1_xlb2d")

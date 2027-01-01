@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dhfd72tbdmshs"
+path="res://.godot/imported/fanfare_2.wav-b5a0c7f56380ef58a9f85e40559e90f3.sample"
+
+[deps]
+
+source_file="res://Assets/Music 2/fanfare_2.wav"
+dest_files=["res://.godot/imported/fanfare_2.wav-b5a0c7f56380ef58a9f85e40559e90f3.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
