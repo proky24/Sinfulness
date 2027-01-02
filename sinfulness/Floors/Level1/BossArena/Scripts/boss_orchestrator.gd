@@ -7,7 +7,7 @@ signal boss_reward_collected
 @export var boss: Enemy
 @export var boss_name: String
 @export var trigger_area: Area2D
-@export var reward: Node2D
+@export var reward: Chest
 
 @export_group("Boss Music")
 @export var boss_track: AudioStream
@@ -68,7 +68,7 @@ func deliver_reward() -> bool:
 		reward.process_mode = Node.PROCESS_MODE_INHERIT
 		reward.visible = true
 	
-	await reward.tree_exiting
+	await reward.opened
 	
 	boss_reward_collected.emit()
 	return true

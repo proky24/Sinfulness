@@ -3,6 +3,8 @@ class_name EnemyStateHit extends EnemyState
 @export var anim_name: String = "hit"
 @export var knockback_speed: float = 50.0
 @export var decelerate_speed: float = 10.0
+@export var hit_amount_to_change_state: int = 0
+var hits_registered: int = 0
 
 @export_category("AI")
 @export var next_state: EnemyState
@@ -60,11 +62,14 @@ func physics_process(_delta: float) -> EnemyState:
 
 func _on_enemy_damaged(_hit: HitData) -> void:
 	# The hit that broke the stance already put the enemy into Stun; don't cut it short.
+	hits_registered += 1
 	if state_machine.curr_state is EnemyStateStun:
 		return
 	damage_suffered = _hit.amount
 	crit = _hit.is_crit
-	state_machine.change_state(self)
+	if hits_registered >= hit_amount_to_change_state:
+		state_machine.change_state(self)
+		hits_registered = 0
 	pass
 
 func _on_animation_finished(_a: String) -> void:

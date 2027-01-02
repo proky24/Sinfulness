@@ -1,5 +1,6 @@
 @tool
 class_name Chest extends Prop
+signal opened
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var item_sprite: Sprite2D = $ItemSprite
@@ -26,6 +27,7 @@ func _on_interact_pressed() -> void:
 		return
 	is_opened = true
 	animation_player.play("open_chest")
+	opened.emit()
 
 	if item_data and amount > 0:
 		GlobalInventory.add_item(item_data, amount)

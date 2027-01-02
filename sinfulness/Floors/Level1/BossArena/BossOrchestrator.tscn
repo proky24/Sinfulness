@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c4qn30jpf64w3"]
 
-[ext_resource type="Script" uid="uid://cu0l2xa70wcc" path="res://Floors/Level1/Boss/Scripts/boss_orchestrator.gd" id="1_dwdqw"]
+[ext_resource type="Script" uid="uid://cu0l2xa70wcc" path="res://Floors/Level1/BossArena/Scripts/boss_orchestrator.gd" id="1_dwdqw"]
 
 [node name="BossOrchestrator" type="Node" unique_id=862141871]
 script = ExtResource("1_dwdqw")

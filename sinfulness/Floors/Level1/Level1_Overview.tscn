@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cim4ru4msnvox" path="res://Floors/Level1/Floor1/Floor1.tscn" id="1_floor1"]
 [ext_resource type="PackedScene" uid="uid://0hvctryvxbu" path="res://Floors/Level1/Floor2.tscn" id="2_floor2"]
 [ext_resource type="PackedScene" uid="uid://dw54b4722546h" path="res://Floors/Level1/Floor3.tscn" id="3_floor3"]
-[ext_resource type="PackedScene" uid="uid://b31uo6hvyicrg" path="res://Floors/Level1/Boss/BossArena.tscn" id="4_boss"]
+[ext_resource type="PackedScene" uid="uid://b31uo6hvyicrg" path="res://Floors/Level1/BossArena/BossArena.tscn" id="4_boss"]
 
 [node name="Level1_Overview" type="Node2D" unique_id=1925980469]
 

@@ -84,8 +84,9 @@ func update_animation(state : String) -> void:
 	animation_player.play(state)
 	pass
 	
-func take_damage(hit: HitData) -> void:
-	stats.take_damage(hit)
+func take_damage(_hit: HitData) -> void:
+	stats.take_damage(_hit)
+	stats.add_corruption(_hit.corruption)
 	pass
 
 func _on_hit_landed(_target: HitBox, _hit: HitData) -> void:

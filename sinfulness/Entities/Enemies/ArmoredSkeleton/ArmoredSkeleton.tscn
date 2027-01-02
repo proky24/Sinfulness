@@ -8,10 +8,11 @@
 [ext_resource type="AudioStream" uid="uid://ce0g3jjq8f3fd" path="res://Assets/Weapon SFX Pack/WAV/Sheathes/Sheathes/Sheathe_Medium_03.wav" id="5_rh6ti"]
 [ext_resource type="AudioStream" uid="uid://bqvbotoqnlpmj" path="res://Assets/Weapon SFX Pack/WAV/Sheathes/Sheathes/Sheathe_Medium_04.wav" id="6_yqcgy"]
 
-[sub_resource type="Resource" id="Resource_l7u2h"]
+[sub_resource type="Resource" id="Resource_yjf5m"]
 resource_local_to_scene = true
 script = ExtResource("2_ai1ou")
 orb_reward = 50
+corruption_per_hit = 10.0
 base_max_health = 60.0
 base_damage = 16.0
 
@@ -176,22 +177,6 @@ tracks/1/keys = {
 "values": [Color(1, 1, 1, 1), Color(0, 0, 0, 0)]
 }
 
-[sub_resource type="Animation" id="Animation_msyos"]
-resource_name = "idle"
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3, 4, 5]
-}
-
 [sub_resource type="Animation" id="Animation_aumgy"]
 resource_name = "hit"
 length = 0.3
@@ -206,6 +191,22 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
 "values": [45, 46, 47, 48]
+}
+
+[sub_resource type="Animation" id="Animation_msyos"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5]
 }
 
 [sub_resource type="Animation" id="Animation_stun_long"]
@@ -271,7 +272,7 @@ _data = {
 }
 
 [node name="Enemy" unique_id=1279872010 instance=ExtResource("1_parent")]
-stats = SubResource("Resource_l7u2h")
+stats = SubResource("Resource_yjf5m")
 
 [node name="AnimationPlayer" parent="." index="0" unique_id=1952738428]
 libraries/ = SubResource("AnimationLibrary_ruuuf")
@@ -289,3 +290,6 @@ wait_time = 0.4
 
 [node name="AttackComboTimer" parent="EnemyStateMachine/Attack" parent_id_path=PackedInt32Array(1272616793) index="1" unique_id=618793821]
 wait_time = 1.5
+
+[node name="Hit" parent="EnemyStateMachine" parent_id_path=PackedInt32Array(1710172540) index="6" unique_id=1483620917]
+hit_amount_to_change_state = 2

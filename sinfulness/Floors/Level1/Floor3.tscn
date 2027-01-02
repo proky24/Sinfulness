@@ -40,7 +40,6 @@
 [ext_resource type="Resource" uid="uid://s18uwmuc2nrl" path="res://GUI/PauseMenu/Inventory/Items/Materials/chanterelle_mushroom.tres" id="ob_3"]
 [ext_resource type="Resource" uid="uid://bh5aapfcoe52m" path="res://GUI/PauseMenu/Inventory/Items/Materials/bare_mushroom.tres" id="ob_4"]
 [ext_resource type="PackedScene" uid="uid://skbcp0pbl02s" path="res://Entities/Enemies/Skeleton/Skeleton.tscn" id="ob_5"]
-[ext_resource type="Script" uid="uid://b1cy3xxe2mwic" path="res://Entities/StatSystem/Scripts/enemy_stats.gd" id="ob_6"]
 [ext_resource type="PackedScene" uid="uid://bqla40c8en75b" path="res://Entities/Enemies/Bat/Bat.tscn" id="ob_7"]
 [ext_resource type="PackedScene" uid="uid://blw35pbivooqq" path="res://Entities/Enemies/ArmoredSkeleton/ArmoredSkeleton.tscn" id="ob_8"]
 
@@ -62,85 +61,6 @@ angle_max = 45.00001
 spread = 80.0
 gravity = Vector3(0, 35, 0)
 color = Color(0.20871013, 0.20871016, 0.20871013, 1)
-
-[sub_resource type="Resource" id="Resource_rt30p"]
-resource_local_to_scene = true
-script = ExtResource("ob_6")
-orb_reward = 2000
-base_max_health = 30.0
-base_damage = 8.0
-base_durability = 0.0
-
-[sub_resource type="Resource" id="Resource_8wmpt"]
-resource_local_to_scene = true
-script = ExtResource("ob_6")
-orb_reward = 2000
-base_max_health = 30.0
-base_damage = 8.0
-base_durability = 0.0
-
-[sub_resource type="Resource" id="Resource_xpqxo"]
-resource_local_to_scene = true
-script = ExtResource("ob_6")
-orb_reward = 2000
-base_max_health = 30.0
-base_damage = 8.0
-base_durability = 0.0
-
-[sub_resource type="Resource" id="Resource_dc7qm"]
-resource_local_to_scene = true
-script = ExtResource("ob_6")
-orb_reward = 2000
-base_max_health = 30.0
-base_damage = 8.0
-base_durability = 0.0
-
-[sub_resource type="Resource" id="Resource_yd2nw"]
-resource_local_to_scene = true
-script = ExtResource("ob_6")
-orb_reward = 2000
-base_max_health = 30.0
-base_damage = 8.0
-base_durability = 0.0
-
-[sub_resource type="Resource" id="Resource_q3rl8"]
-resource_local_to_scene = true
-script = ExtResource("ob_6")
-orb_reward = 12
-base_max_health = 10.0
-base_damage = 5.0
-base_durability = 0.0
-
-[sub_resource type="Resource" id="Resource_bhr4x"]
-resource_local_to_scene = true
-script = ExtResource("ob_6")
-orb_reward = 50
-base_max_health = 60.0
-base_damage = 16.0
-
-[sub_resource type="Resource" id="Resource_dqqac"]
-resource_local_to_scene = true
-script = ExtResource("ob_6")
-orb_reward = 2000
-base_max_health = 30.0
-base_damage = 8.0
-base_durability = 0.0
-
-[sub_resource type="Resource" id="Resource_sm4tp"]
-resource_local_to_scene = true
-script = ExtResource("ob_6")
-orb_reward = 2000
-base_max_health = 30.0
-base_damage = 8.0
-base_durability = 0.0
-
-[sub_resource type="Resource" id="Resource_r4hm0"]
-resource_local_to_scene = true
-script = ExtResource("ob_6")
-orb_reward = 2000
-base_max_health = 30.0
-base_damage = 8.0
-base_durability = 0.0
 
 [node name="Floor3" type="Node2D" unique_id=285038269 node_paths=PackedStringArray("bounds_layer")]
 y_sort_enabled = true
@@ -624,43 +544,33 @@ position = Vector2(152, 664)
 
 [node name="Enemy1" parent="." unique_id=982872048 instance=ExtResource("ob_5")]
 position = Vector2(180, 300)
-stats = SubResource("Resource_rt30p")
 
 [node name="Enemy2" parent="." unique_id=103857330 instance=ExtResource("ob_5")]
 position = Vector2(300, 400)
-stats = SubResource("Resource_8wmpt")
 
 [node name="Enemy3" parent="." unique_id=839480548 instance=ExtResource("ob_5")]
 position = Vector2(250, 460)
-stats = SubResource("Resource_xpqxo")
 
 [node name="Enemy4" parent="." unique_id=1031610759 instance=ExtResource("ob_5")]
 position = Vector2(650, 250)
-stats = SubResource("Resource_dc7qm")
 
 [node name="Enemy5" parent="." unique_id=776491577 instance=ExtResource("ob_5")]
 position = Vector2(760, 330)
-stats = SubResource("Resource_yd2nw")
 
 [node name="Enemy6" parent="." unique_id=988955147 instance=ExtResource("ob_7")]
 position = Vector2(600, 180)
-stats = SubResource("Resource_q3rl8")
 
 [node name="Enemy7" parent="." unique_id=46904833 instance=ExtResource("ob_8")]
 position = Vector2(800, 600)
-stats = SubResource("Resource_bhr4x")
 
 [node name="Enemy8" parent="." unique_id=960648334 instance=ExtResource("ob_5")]
 position = Vector2(880, 660)
-stats = SubResource("Resource_dqqac")
 
 [node name="Enemy9" parent="." unique_id=1823693371 instance=ExtResource("ob_5")]
 position = Vector2(480, 420)
-stats = SubResource("Resource_sm4tp")
 
 [node name="Enemy10" parent="." unique_id=310702480 instance=ExtResource("ob_5")]
 position = Vector2(220, 92)
-stats = SubResource("Resource_r4hm0")
 
 [node name="LevelTransition" parent="." unique_id=1576301493 instance=ExtResource("43_mprln")]
 position = Vector2(465, 190)
