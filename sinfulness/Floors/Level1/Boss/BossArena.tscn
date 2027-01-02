@@ -858,6 +858,7 @@ position = Vector2(320, 368)
 
 [node name="BossOrchestrator" parent="." unique_id=862141871 node_paths=PackedStringArray("boss", "trigger_area", "reward", "tiles") instance=ExtResource("26_obomq")]
 boss = NodePath("BossPlaceholder")
+boss_name = "Blind King"
 trigger_area = NodePath("Area2D")
 reward = NodePath("ItemPickup")
 boss_track = ExtResource("25_obomq")

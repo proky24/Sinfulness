@@ -5,6 +5,7 @@ signal boss_battle_ended
 signal boss_reward_collected
 
 @export var boss: Enemy
+@export var boss_name: String
 @export var trigger_area: Area2D
 @export var reward: Node2D
 
@@ -35,12 +36,16 @@ func start_boss_battle() -> void:
 	
 	if boss:
 		boss.process_mode = Node.PROCESS_MODE_INHERIT
-		boss.tree_exiting.connect(end_boss_battle)
+		boss.stats.health_depleted.connect(end_boss_battle)
+		
+		boss.enemy_damaged.connect(_on_boss_damaged)
+		boss.enemy_destroyed.connect(_on_boss_destroyed)
 	
 	for t in tiles:
 		t.enabled = true
 	
 	AudioManager.change_music(boss_track)
+	PlayerHud.show_boss_hp(boss_name)
 	pass
 
 func end_boss_battle() -> void:
@@ -52,6 +57,7 @@ func end_boss_battle() -> void:
 		t.enabled = false
 	
 	AudioManager.change_music(post_boss_track)
+	PlayerHud.hide_boss_hp()
 	pass
 
 func deliver_reward() -> bool:
@@ -66,6 +72,14 @@ func deliver_reward() -> bool:
 	
 	boss_reward_collected.emit()
 	return true
+
+func _on_boss_damaged(_h: HitData) -> void:
+	PlayerHud.update_boss_hp(boss.stats.health, boss.stats.base_max_health)
+	pass
+
+func _on_boss_destroyed(_h: HitData) -> void:
+	PlayerHud.update_boss_hp(0, boss.stats.base_max_health)
+	pass
 
 func _on_body_entered(b: Node2D) -> void:
 	if b is Player:
